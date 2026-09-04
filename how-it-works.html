@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How WallUPI works · The warning system explained</title>
+  <meta name="description" content="How the WallUPI safety layer reads a payment, and exactly what each warning level looks like on screen, from a quiet flag to a fully paused transfer." />
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png" />
+  <link rel="shortcut icon" href="favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="favicon/site.webmanifest" />
+  <meta name="theme-color" content="#0B0E13" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="WallUPI home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">
+          <path class="mk-a" d="M5 7 L13 33 L20 16" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+          <path class="mk-b" d="M20 16 L27 33 L35 7" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-word">Wall<span class="brand-upi">UPI</span></span>
+      </a>
+
+      <nav class="nav-drawer" id="navDrawer" aria-label="Main">
+        <a href="index.html"><span data-roll>Home</span></a>
+        <a href="how-it-works.html" aria-current="page"><span data-roll>How it works</span></a>
+        <a href="features.html"><span data-roll>Features</span></a>
+        <a href="privacy.html"><span data-roll>Privacy</span></a>
+        <a href="safety.html"><span data-roll>Safety</span></a>
+        <a href="faq.html"><span data-roll>FAQ</span></a>
+        <a href="download.html" class="nav-cta-mobile">Get the app</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a href="download.html" class="btn btn-primary btn-sm nav-cta-desktop">Get the app</a>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="shell">
+        <h1>How it works</h1>
+        <p class="lead">A scam only works if you act before you think. So WallUPI is built around one idea: put the right fact in front of you at the exact moment it matters, and make the pressure stop.</p>
+      </div>
+    </section>
+
+    <!-- ░░░ THREE MOMENTS ░░░ -->
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Three moments where it steps in</h2>
+          <p class="lead">Protection is not one alarm at the end. It is three smaller nudges, each one earlier than the last.</p>
+        </div>
+      </div>
+
+      <div class="shell" data-rail>
+        <div class="rail">
+          <article class="rail-card">
+            <div class="phone phone--crop" style="--pos: 0%">
+              <img src="assets/screen-home.jpeg" width="719" height="1600" loading="lazy"
+                   alt="A home screen showing a balance, with a red banner reading suspicious message detected." />
+            </div>
+            <h3>Before you pay anything</h3>
+            <p>A scam message that just arrived is flagged on the home screen, so you are warned before the thought of paying even starts.</p>
+          </article>
+
+          <article class="rail-card">
+            <div class="phone phone--crop" style="--pos: 18%">
+              <img src="assets/screen-send.jpeg" width="719" height="1600" loading="lazy"
+                   alt="A send money screen with a red warning that a suspicious message is linked to the recipient." />
+            </div>
+            <h3>As you enter the recipient</h3>
+            <p>Type a number or UPI ID and anything already known about it surfaces immediately, while backing out still costs you nothing.</p>
+          </article>
+
+          <article class="rail-card">
+            <div class="phone phone--crop" style="--pos: 8%">
+              <img src="assets/screen-risk.jpeg" width="719" height="1600" loading="lazy"
+                   alt="A transaction paused at 100 percent risk, with a breakdown of the contributing factors." />
+            </div>
+            <h3>At the moment you confirm</h3>
+            <p>The last check, with everything weighed together. This is where a payment can be held back rather than just questioned.</p>
+          </article>
+        </div>
+
+        <div class="rail-bar">
+          <button class="rail-btn" type="button" data-rail-prev aria-label="Previous screen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+          <div class="rail-dots"></div>
+          <button class="rail-btn" type="button" data-rail-next aria-label="Next screen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ THE WARNING LADDER ░░░ -->
+    <section class="section section--alt section--line">
+      <div class="shell">
+        <div class="section-head">
+          <h2>The warning system, level by level</h2>
+          <p class="lead">The louder WallUPI gets, the more it has found. Nothing is hidden from you and nothing is decided for you: even at the top of the ladder, the choice stays yours.</p>
+        </div>
+
+        <div class="escalate">
+
+          <article class="esc-card esc-card--safe esc-card--noshot reveal">
+            <div>
+              <div class="esc-head">
+                <span class="esc-level">Level 1</span>
+                <span class="chip chip--safe">Nothing found</span>
+              </div>
+              <h3>It stays completely out of your way</h3>
+              <p>The overwhelming majority of payments look exactly like your normal life: a person you have paid before, an ordinary amount, no strange message, no call in progress. WallUPI sees that, says nothing, and the payment goes through at full speed.</p>
+              <div class="esc-what">
+                <strong>What you see</strong>
+                Nothing at all. A safety layer that interrupts good payments is a safety layer people switch off.
+              </div>
+            </div>
+          </article>
+
+          <article class="esc-card esc-card--caution reveal">
+            <div>
+              <div class="esc-head">
+                <span class="esc-level">Level 2</span>
+                <span class="chip chip--caution">Something looks off</span>
+              </div>
+              <h3>A quiet flag, well before the payment</h3>
+              <p>One thing does not sit right. Often it is a message that just arrived claiming your account is blocked or your KYC has expired. It appears as a banner on the home screen with a plain reading of how suspicious it looks, so the warning reaches you before a scammer's phone call does.</p>
+              <div class="esc-what">
+                <strong>What you see</strong>
+                A banner naming the sender and how risky the message looks. You can open it for the full reasoning, or dismiss it.
+              </div>
+            </div>
+            <div class="esc-shot">
+              <div class="phone phone--crop phone--sm" style="--pos: 0%">
+                <img src="assets/screen-home.jpeg" width="719" height="1600" loading="lazy"
+                     alt="Home screen banner reading suspicious message detected, with the sender and a risk reading." />
+              </div>
+            </div>
+          </article>
+
+          <article class="esc-card esc-card--warn reveal">
+            <div>
+              <div class="esc-head">
+                <span class="esc-level">Level 3</span>
+                <span class="chip chip--warn">Several signs at once</span>
+              </div>
+              <h3>A warning you have to read past</h3>
+              <p>Now the signals line up: this recipient is the same number that sent you a threatening message, and you are about to send them money. WallUPI puts that connection directly on the payment screen, in the sentence a scammer least wants you to see, and you have to acknowledge it before continuing.</p>
+              <div class="esc-what">
+                <strong>What you see</strong>
+                The suspicious message quoted back to you, tied to the exact person you are paying, above the button you were about to press.
+              </div>
+            </div>
+            <div class="esc-shot">
+              <div class="phone phone--crop phone--sm" style="--pos: 18%">
+                <img src="assets/screen-send.jpeg" width="719" height="1600" loading="lazy"
+                     alt="Payment screen showing the recipient's number with a linked suspicious message quoted underneath." />
+              </div>
+            </div>
+          </article>
+
+          <article class="esc-card esc-card--danger reveal">
+            <div>
+              <div class="esc-head">
+                <span class="esc-level">Level 4</span>
+                <span class="chip chip--danger">This looks live</span>
+              </div>
+              <h3>The payment is paused, and time is put back on your side</h3>
+              <p>Everything points the same way at once: a flagged recipient, a threatening message, an unusual amount, a call still connected. WallUPI holds the transfer, shows what each factor contributed, and starts a short mandatory wait. That wait is the actual protection. A scammer's entire method depends on you not having sixty seconds to think.</p>
+              <div class="esc-what">
+                <strong>What you see</strong>
+                A full stop screen with the reasons ranked, a factor-by-factor breakdown, and a cooldown before the payment can be continued at all.
+              </div>
+            </div>
+            <div class="esc-shot">
+              <div class="phone phone--crop phone--sm" style="--pos: 6%">
+                <img src="assets/screen-risk.jpeg" width="719" height="1600" loading="lazy"
+                     alt="A paused transaction reading 100 percent risk, with a chart ranking each contributing factor." />
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ THE REASONING ░░░ -->
+    <section class="section">
+      <div class="shell split">
+        <div class="reveal">
+          <h2>It always tells you why</h2>
+          <p class="lead" style="margin-top: .9rem;">A warning you cannot check is just noise, and people learn to tap straight through it. So every flag opens into its reasoning in ordinary language.</p>
+          <ul class="checklist" style="margin-top: 1.5rem;">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+              <span><strong>What kind of scam it resembles</strong>, named plainly, such as a fake KYC demand or a prize that asks you to pay first.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+              <span><strong>The exact phrases that triggered it</strong>, like manufactured urgency, a demand for payment, or a link pretending to be your bank.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+              <span><strong>How much each factor mattered</strong>, so a single mild signal never looks like a crisis.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+              <span><strong>The message itself, quoted back</strong>, because reading it calmly a second time is often all it takes.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="reveal" style="display: grid; justify-items: center;">
+          <div class="phone phone--crop" style="--pos: 73%">
+            <img src="assets/screen-sms-modal.jpeg" width="719" height="1600" loading="lazy"
+                 alt="A message breakdown screen showing a risk reading, the scam category, the message text and the specific signals found." />
+          </div>
+          <p class="shot-caption">A flagged message opened up: the category, the score, the message, and every signal behind it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ HONEST LIMITS ░░░ -->
+    <section class="section section--tight">
+      <div class="shell">
+        <div class="callout callout--warn reveal">
+          <h3>What it does not do</h3>
+          <p>WallUPI does not decide for you, and it cannot catch everything. A scam with no message, no call and a familiar-looking recipient can still get through. It lowers the odds and buys you time. It is not a guarantee, and anyone who offers you one is selling something. <a href="safety.html" class="arrow-link" style="font-size: inherit;">The full limits are on the safety page<span class="arrow-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt section--line">
+      <div class="shell">
+        <div class="cta-panel reveal">
+          <h2>See it happen on your own phone</h2>
+          <p class="lead">The demo walks through every level of the ladder, including the paused payment, using safe test scenarios.</p>
+          <div class="btn-row">
+            <a href="download.html" class="btn btn-primary btn-lg">Get the app</a>
+            <a href="https://youtu.be/XqIfhyUklsU?si=y0i6dIOzww9sLoVN" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">Watch the demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" aria-label="WallUPI home">
+            <svg class="brand-mark" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true">
+              <path class="mk-a" d="M5 7 L13 33 L20 16" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+              <path class="mk-b" d="M20 16 L27 33 L35 7" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-word">Wall<span class="brand-upi">UPI</span></span>
+          </a>
+          <p class="footer-tag">A scam-protection layer for UPI payments.</p>
+        </div>
+        <div class="fcol">
+          <h4>Product</h4>
+          <a href="how-it-works.html">How it works</a>
+          <a href="features.html">Features</a>
+          <a href="download.html">Get the app</a>
+          <a href="https://youtu.be/XqIfhyUklsU?si=y0i6dIOzww9sLoVN" target="_blank" rel="noopener">Watch the demo</a>
+        </div>
+        <div class="fcol">
+          <h4>Trust</h4>
+          <a href="privacy.html">Privacy</a>
+          <a href="safety.html">Staying safe</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://forms.gle/36PhkhmYVPEP6Hi2A" target="_blank" rel="noopener">Take the survey</a>
+        </div>
+        <div class="fcol">
+          <h4>Company</h4>
+          <a href="coming-soon.html">About</a>
+          <a href="coming-soon.html">Contact</a>
+          <a href="coming-soon.html">Terms and privacy policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Wall. WallUPI is a demonstration app. No real money moves.</span>
+        <span>Built for <span class="upi-chip">UPI</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

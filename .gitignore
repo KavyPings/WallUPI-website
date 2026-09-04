@@ -1,9 +1,20 @@
 # APKs are delivered via GitHub Releases, never committed to the repo
 WallUPI.apk
 app-release.apk
+*.apk
 
 # Source asset bundles
 favicon (1).zip
 
-/.claude
+# Internal / process-only files, never pushed
+PROJECT_NOTES.md
+BUGFIXES.md
+docs/
+design components/
 
+# Secrets and local config
+.env
+.env.*
+*.local
+
+/.claude

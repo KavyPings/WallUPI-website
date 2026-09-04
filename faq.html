@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ · WallUPI questions answered</title>
+  <meta name="description" content="Straight answers about what WallUPI is, how its warnings decide, what happens to your messages, and how to install the demo." />
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png" />
+  <link rel="shortcut icon" href="favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="favicon/site.webmanifest" />
+  <meta name="theme-color" content="#0B0E13" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="WallUPI home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">
+          <path class="mk-a" d="M5 7 L13 33 L20 16" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+          <path class="mk-b" d="M20 16 L27 33 L35 7" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-word">Wall<span class="brand-upi">UPI</span></span>
+      </a>
+
+      <nav class="nav-drawer" id="navDrawer" aria-label="Main">
+        <a href="index.html"><span data-roll>Home</span></a>
+        <a href="how-it-works.html"><span data-roll>How it works</span></a>
+        <a href="features.html"><span data-roll>Features</span></a>
+        <a href="privacy.html"><span data-roll>Privacy</span></a>
+        <a href="safety.html"><span data-roll>Safety</span></a>
+        <a href="faq.html" aria-current="page"><span data-roll>FAQ</span></a>
+        <a href="download.html" class="nav-cta-mobile">Get the app</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a href="download.html" class="btn btn-primary btn-sm nav-cta-desktop">Get the app</a>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="shell">
+        <h1>Questions, answered plainly</h1>
+        <p class="lead">If something here is unclear or sounds like marketing, tell us in the survey and we will rewrite it.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell" style="max-width: 860px;">
+
+        <div class="faq-filters" role="group" aria-label="Filter questions by topic">
+          <button class="faq-filter is-active" type="button" data-faq-filter="all" aria-pressed="true">Everything</button>
+          <button class="faq-filter" type="button" data-faq-filter="basics" aria-pressed="false">The basics</button>
+          <button class="faq-filter" type="button" data-faq-filter="warnings" aria-pressed="false">Warnings</button>
+          <button class="faq-filter" type="button" data-faq-filter="privacy" aria-pressed="false">Privacy</button>
+          <button class="faq-filter" type="button" data-faq-filter="install" aria-pressed="false">Installing</button>
+        </div>
+
+        <!-- ── BASICS ── -->
+        <div class="faq-group" data-faq-group="basics">
+          <h2>The basics</h2>
+          <div class="faq-list">
+
+            <details class="faq-item">
+              <summary>What is WallUPI, in one sentence?</summary>
+              <div class="faq-body">
+                <p>A scam-protection layer for UPI. It sits underneath the payment apps people already use, reads the situation around a payment, and helps stop a suspicious transfer before the money is gone.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>So is it a payment app or not?</summary>
+              <div class="faq-body">
+                <p>The protection is the product. The payment screens exist so you can actually see that protection working in a realistic sequence, which is impossible to demonstrate in the abstract.</p>
+                <p>The version you can install today is a self-contained demonstration: it includes a full payment flow, but no real money moves through it, and it is not yet connected to third-party payment apps.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Would I have to stop using the app I pay with now?</summary>
+              <div class="faq-body">
+                <p>That is exactly what we are trying to avoid. The point of building this as a layer rather than a competing wallet is that your habits, your UPI ID and your bank all stay where they are. Getting there means working with payment providers, and that work is ahead of us, not behind us.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Who is this actually for?</summary>
+              <div class="faq-body">
+                <p>Anyone who pays by UPI, but especially people who are targeted hardest: first-time smartphone users, older relatives, and anyone who has just received a call that made them anxious about their account.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does it cost anything?</summary>
+              <div class="faq-body">
+                <p>The demo is free and there is nothing to subscribe to, no advertising in it, and no data being sold. We are not going to pretend a final commercial model exists when it does not.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does it need an internet connection?</summary>
+              <div class="faq-body">
+                <p>No. The checks that matter run on the phone itself, which is why they still work with the network switched off. A connection is only used in the uncommon case where a message is genuinely ambiguous, and then only for a stripped, anonymous version of it.</p>
+              </div>
+            </details>
+
+          </div>
+        </div>
+
+        <!-- ── WARNINGS ── -->
+        <div class="faq-group" data-faq-group="warnings">
+          <h2>Warnings and decisions</h2>
+          <div class="faq-list">
+
+            <details class="faq-item">
+              <summary>How does it decide something is risky?</summary>
+              <div class="faq-body">
+                <p>It weighs several things at once: whether you have paid this person before, whether the amount fits your normal pattern, whether a call is in progress, whether a scam-shaped message recently mentioned this recipient, and how you arrived at the payment screen.</p>
+                <p>No single signal decides anything. A stranger is not a scammer and a large payment is not a crime. It is the combination that produces a reading.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Will it block my payment?</summary>
+              <div class="faq-body">
+                <p>It will never permanently block one. At the highest level it pauses the payment and holds a short mandatory wait before you can continue, because that pause is the thing scammers cannot work around.</p>
+                <p>After the wait, the decision returns to you. It is your money.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What if it warns me about a payment that is completely fine?</summary>
+              <div class="faq-body">
+                <p>That will happen. Paying a new landlord or a hospital for the first time can look unusual, because it is unusual. The warning tells you which specific factors it reacted to, so you can see in a second that it has misread an ordinary situation, and continue.</p>
+                <p>We would rather be occasionally annoying than quietly useless.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What if I ignore the warning and pay anyway?</summary>
+              <div class="faq-body">
+                <p>Then the payment goes through. WallUPI does not seize control of your money or lock you out. Its job is to make sure that when you decide, you are deciding with the facts rather than under pressure.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can it catch every scam?</summary>
+              <div class="faq-body">
+                <p>No, and any product claiming otherwise is lying to you. A patient fraudster with no threatening message, no phone call and an ordinary-looking request can still get through. WallUPI shifts the odds and buys you time. It is not a guarantee.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Why does being on a call matter so much?</summary>
+              <div class="faq-body">
+                <p>Because it is the single strongest pattern in this kind of fraud. Very few genuine payments are made while a stranger talks you through them step by step, and a very large share of scam payments are. Being on a call does not condemn a payment on its own, but it raises the weight of everything else.</p>
+              </div>
+            </details>
+
+          </div>
+        </div>
+
+        <!-- ── PRIVACY ── -->
+        <div class="faq-group" data-faq-group="privacy">
+          <h2>Privacy</h2>
+          <div class="faq-list">
+
+            <details class="faq-item">
+              <summary>It reads my messages. Where does that happen?</summary>
+              <div class="faq-body">
+                <p>On your phone. The message is examined where it already sits and the answer is produced there. Nothing is uploaded, and there is no copy of your inbox on a server.</p>
+                <p>The clearest way to confirm this is to turn the network off entirely and watch the message checking carry on working.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>You said something can leave the device. What, exactly?</summary>
+              <div class="faq-body">
+                <p>Only when a message is genuinely unclear, and only after the identifying parts have been removed: names, phone numbers, account numbers, amounts and links all come out first. What is left is the shape of the wording, with nothing attaching it to you.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What does reporting a scam ID share about me?</summary>
+              <div class="faq-body">
+                <p>The scam ID, and nothing else. Not your name, your number, what you were paying for, or how much. Reports are also weighed against each other, so one mistaken flag cannot mark someone as a fraudster.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Do you sell data, or run ads?</summary>
+              <div class="faq-body">
+                <p>No, to both. A fraud-protection product funded by profiling the people it protects would be a contradiction, and we are not going to build one.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What happens if I refuse a permission?</summary>
+              <div class="faq-body">
+                <p>It keeps working with whatever it is allowed. Refuse message access and the message warnings stop while the payment checks continue. You lose that specific protection, not the app.</p>
+              </div>
+            </details>
+
+          </div>
+        </div>
+
+        <!-- ── INSTALLING ── -->
+        <div class="faq-group" data-faq-group="install">
+          <h2>Installing the demo</h2>
+          <div class="faq-list">
+
+            <details class="faq-item">
+              <summary>How do I install it?</summary>
+              <div class="faq-body">
+                <p>Download the file on an Android phone, open it, and allow the install when prompted. The full steps, including the demo login, are on the <a href="download.html" style="color: var(--accent); font-weight: 600;">download page</a>.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Why is it a downloadable file instead of a store listing?</summary>
+              <div class="faq-body">
+                <p>Because it is a demonstration build rather than a finished consumer product. Distributing it directly keeps it honest about what it is.</p>
+                <p>It also means you should apply the usual rule: only install files from a source you trust. Ours comes from the project's own release page, and you can see exactly where the link points before you tap it.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which phones does it run on?</summary>
+              <div class="faq-body">
+                <p>Android 7.0 and above. There is no iPhone build, because the message-reading protection is not possible on iOS in the way it works here.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is any real money involved?</summary>
+              <div class="faq-body">
+                <p>None. The balance is fake, the transfers are simulated, and no bank account is connected. You can trigger a scam scenario and watch the payment get paused without a rupee being at stake.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How do I see the scam scenarios?</summary>
+              <div class="faq-body">
+                <p>The demo includes controls for triggering the situations that drive risk, such as an incoming call during a payment, so you can watch each warning level appear in turn rather than waiting for a real scam to find you.</p>
+              </div>
+            </details>
+
+          </div>
+        </div>
+
+        <div class="callout reveal">
+          <h3>Still unanswered?</h3>
+          <p>The survey has a free-text box at the end, and we read every response. If a question keeps coming up, it ends up on this page.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section section--alt section--line">
+      <div class="shell">
+        <div class="cta-panel reveal">
+          <h2>Try it rather than trust it</h2>
+          <p class="lead">Everything on this page is easier to verify than to believe. The demo takes two minutes to install.</p>
+          <div class="btn-row">
+            <a href="download.html" class="btn btn-primary btn-lg">Get the app</a>
+            <a href="https://forms.gle/36PhkhmYVPEP6Hi2A" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">Take the survey</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" aria-label="WallUPI home">
+            <svg class="brand-mark" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true">
+              <path class="mk-a" d="M5 7 L13 33 L20 16" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+              <path class="mk-b" d="M20 16 L27 33 L35 7" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-word">Wall<span class="brand-upi">UPI</span></span>
+          </a>
+          <p class="footer-tag">A scam-protection layer for UPI payments.</p>
+        </div>
+        <div class="fcol">
+          <h4>Product</h4>
+          <a href="how-it-works.html">How it works</a>
+          <a href="features.html">Features</a>
+          <a href="download.html">Get the app</a>
+          <a href="https://youtu.be/XqIfhyUklsU?si=y0i6dIOzww9sLoVN" target="_blank" rel="noopener">Watch the demo</a>
+        </div>
+        <div class="fcol">
+          <h4>Trust</h4>
+          <a href="privacy.html">Privacy</a>
+          <a href="safety.html">Staying safe</a>
+          <a href="faq.html">FAQ</a>
+          <a href="https://forms.gle/36PhkhmYVPEP6Hi2A" target="_blank" rel="noopener">Take the survey</a>
+        </div>
+        <div class="fcol">
+          <h4>Company</h4>
+          <a href="coming-soon.html">About</a>
+          <a href="coming-soon.html">Contact</a>
+          <a href="coming-soon.html">Terms and privacy policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Wall. WallUPI is a demonstration app. No real money moves.</span>
+        <span>Built for <span class="upi-chip">UPI</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
