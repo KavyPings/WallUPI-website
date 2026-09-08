@@ -96,15 +96,79 @@
   } else if (reduceMotion || !('IntersectionObserver' in window)) {
     Array.prototype.forEach.call(reveals, function (el) { el.classList.add('is-in'); });
   } else {
-    var revealIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        revealIO.unobserve(entry.target);
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -48px 0px' });
+    /* An IntersectionObserver coalesces its entries. If a fast
+       flick, an anchor jump or End skips an element past the
+       viewport between two observation ticks, no threshold is
+       ever reported to have been crossed and that element stays
+       at opacity 0 for good. So the observer is only the
+       trigger: the actual decision is a sweep over everything
+       still pending, which also catches anything already
+       scrolled past. */
+
+    var pending = [];
+    Array.prototype.forEach.call(reveals, function (el) { pending.push(el); });
+
+    var show = function (el) { el.classList.add('is-in'); };
+
+    var sweep = function () {
+      if (!pending.length) return;
+      var limit = window.innerHeight;
+      var still = [];
+
+      for (var i = 0; i < pending.length; i++) {
+        var el = pending[i];
+        var top = el.getBoundingClientRect().top;
+        /* on screen, or already behind us */
+        if (top < limit - 40) {
+          show(el);
+          revealIO.unobserve(el);
+        } else {
+          still.push(el);
+        }
+      }
+      pending = still;
+    };
+
+    var revealIO = new IntersectionObserver(sweep, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -48px 0px'
+    });
 
     Array.prototype.forEach.call(reveals, function (el) { revealIO.observe(el); });
+
+    /* The observer alone is not enough. It fires on threshold
+       crossings, so when a jump leaves an element behind the
+       viewport it may never report anything again and that
+       element is stranded at opacity 0. This scroll handler is
+       the guarantee. It is passive and coalesced into one rAF,
+       so it costs a single pass over a shrinking list, and it
+       removes itself the moment everything has been shown. */
+
+    var ticking = false;
+
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        sweep();
+        if (!pending.length) teardown();
+      });
+    };
+
+    function teardown() {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('load', onScroll);
+      revealIO.disconnect();
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('load', onScroll);
+
+    sweep();
+    if (!pending.length) teardown();
   }
 
   /* ── screenshot rail ───────────────────────────────── */
@@ -209,6 +273,41 @@
       });
     });
   }
+
+  /* ── Letter roll on nav labels ─────────────────────────
+     styles.css styles .roll / .roll-ch and expects this to
+     build them: each character becomes its own span carrying
+     a stagger index and a copy of itself in ::after, one line
+     below, so the word rolls on hover.
+
+     Accessibility: the per-character spans plus the duplicated
+     ::after content can be read out letter by letter, and
+     doubled. So the characters are hidden from assistive tech
+     and the enclosing link carries the label instead.        */
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-roll]'), function (el) {
+    var text = el.textContent;
+    if (!text || el.querySelector('.roll-ch')) return;
+
+    var link = el.closest('a');
+    if (link && !link.getAttribute('aria-label')) link.setAttribute('aria-label', text.trim());
+
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      var span = document.createElement('span');
+      span.className = 'roll-ch';
+      span.style.setProperty('--i', String(i));
+      span.setAttribute('data-ch', ch);
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = ch;
+      frag.appendChild(span);
+    }
+
+    el.textContent = '';
+    el.classList.add('roll');
+    el.appendChild(frag);
+  });
 
   /* ── hero signal field ─────────────────────────────────
      A quiet drifting particle field behind the hero, adapted
