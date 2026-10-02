@@ -3,29 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy · What stays on your phone</title>
-  <meta name="description" content="WallUPI reads your messages on your own device. What stays local, what leaves only in a stripped form, and why each permission is asked for." />
+  <title>Privacy · WallUPI</title>
+  <meta name="description" content="WallUPI reads messages on your phone, not on a server. What stays on the device, what never leaves, and why each permission is asked for." />
   <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
   <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png" />
   <link rel="shortcut icon" href="favicon/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
   <link rel="manifest" href="favicon/site.webmanifest" />
-  <meta name="theme-color" content="#0B0E13" />
+  <meta name="theme-color" content="#F7F6F2" />
+  <meta property="og:title" content="Privacy · WallUPI" />
+  <meta property="og:description" content="WallUPI reads messages on your phone, not on a server. What stays on the device, what never leaves, and why each permission is asked for." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- ░░░ NAV ░░░ -->
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="WallUPI home">
-        <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">
-          <path class="mk-a" d="M5 7 L13 33 L20 16" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-          <path class="mk-b" d="M20 16 L27 33 L35 7" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+        <svg class="brand-mark" viewBox="14 96 532 368" width="34" height="24" aria-hidden="true">
+          <path class="mk-b" d="M284.1 200L344 308.7 454.5 103h85L352.5 445.4 244.5 266z"/>
+          <path class="mk-s" d="M327 276l17 32.7-35.9 66.3-20.3-34.8z"/>
+          <path class="mk-k" d="M20.5 103h96l109 194 58.6-97 42.9 76-108.1 181z"/>
         </svg>
         <span class="brand-word">Wall<span class="brand-upi">UPI</span></span>
       </a>
@@ -41,10 +46,6 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
         <a href="download.html" class="btn btn-primary btn-sm nav-cta-desktop">Get the app</a>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
           <span></span><span></span><span></span>
@@ -57,204 +58,213 @@
 
     <section class="page-head">
       <div class="shell">
-        <h1>Your messages never leave your phone</h1>
-        <p class="lead">To spot a scam, WallUPI has to look at genuinely private things: who you pay, what you were sent, whether you are on a call. So the design rule is not a promise, it is an arrangement: the looking happens on your device.</p>
+        <div>
+          <span class="eyebrow">Privacy</span>
+          <h1>Your messages never leave your phone</h1>
+        </div>
+        <p class="lead">To spot a scam, WallUPI has to look at genuinely private things: who you pay, what you were sent, whether you are on a call. So the looking happens on your device. That is an arrangement, not a promise.</p>
+        <ul class="page-index">
+          <li><a href="#path"><span>01</span>Where a message goes</a></li>
+          <li><a href="#ledger"><span>02</span>What stays</a></li>
+          <li><a href="#permissions"><span>03</span>Permissions</a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ░░░ THE JOURNEY OF A MESSAGE ░░░ -->
-    <section class="section">
+    <!-- ░░░ PATH OF A MESSAGE ░░░ -->
+    <section class="section" id="path">
       <div class="shell">
-        <div class="section-head">
-          <h2>What happens to a message you receive</h2>
-          <p class="lead">This is the whole path, start to finish. Most messages never get past the second step.</p>
+        <div class="showcase reveal">
+          <div class="showcase-fig">
+            <div>
+              <div class="fig-label">Where the message goes</div>
+              <p class="fig-sub">It stays on the device</p>
+            </div>
+
+            <div>
+              <div class="flow">
+                <div class="flow-zone" style="flex-grow: 1;">
+                  <span class="flow-zone-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    Your phone
+                  </span>
+                  <div class="flow-node">
+                    <strong>Message arrives</strong>
+                    <span>Your normal SMS inbox</span>
+                  </div>
+                  <div class="flow-link"><span>local <br>text</span><i class="flow-wire"></i></div>
+                  <div class="flow-node flow-node--key">
+                    <strong>On-device detector</strong>
+                    <span>ML model + rule engine</span>
+                  </div>
+                  <div class="flow-link"><span>local <br>result</span><i class="flow-wire" style="--d: 1.3s"></i></div>
+                  <div class="flow-node">
+                    <strong>Reading on screen</strong>
+                    <span>Before you act on it</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flow-branch">
+                <em>rare, unclear cases</em>
+                <strong>A further check, anonymised</strong>
+                <span>Names, numbers, amounts, account details and links removed before anything leaves.</span>
+              </div>
+            </div>
+
+            <div class="legend">
+              <span><i class="z"></i>Stays on the device</span>
+              <span><i class="k"></i>WallUPI model runtime</span>
+              <span><i class="d"></i>Rare, stripped path</span>
+            </div>
+          </div>
+
+          <div class="showcase-copy">
+            <span class="eyebrow">On-device</span>
+            <h2>Checked where you read it</h2>
+            <p class="lead">A compact detector runs on the phone itself. It reads each message where it already sits and produces the reading there, with no server involved.</p>
+            <dl class="spec">
+              <div><dt>Messages read in</dt><dd>Your phone</dd></div>
+              <div><dt>Copy of your inbox</dt><dd>None, anywhere</dd></div>
+              <div><dt>Works offline</dt><dd>Yes, the checks that matter run locally</dd></div>
+              <div><dt>Ever leaves</dt><dd>Only the stripped wording of a genuinely unclear message</dd></div>
+            </dl>
+          </div>
         </div>
 
-        <div class="timeline">
-          <article class="tl-step reveal">
-            <p>A message arrives on your phone like any other.</p>
-            <span class="tl-when">On your device</span>
-          </article>
-          <article class="tl-step reveal">
-            <p>WallUPI reads it where it already sits, on the phone itself, and decides how scam-like it looks.</p>
-            <span class="tl-when">On your device</span>
-          </article>
-          <article class="tl-step reveal">
-            <p>Almost always that answer is clear enough on its own. The message stays where it is and nothing is sent anywhere.</p>
-            <span class="tl-when">On your device</span>
-          </article>
-          <article class="tl-step reveal">
-            <p>Only in a genuinely unclear case is a stripped-down version checked further, with names, numbers, amounts and account details removed first.</p>
-            <span class="tl-when">Rare, and anonymous</span>
-          </article>
-        </div>
-
-        <div class="timeline-verdict reveal">
-          <p>There is no copy of your inbox on a server, because there is no reason for one to exist. A message that has already been judged on your phone has nothing left to upload.</p>
+        <div class="split" style="margin-top: clamp(3rem, 6vw, 5rem); align-items: start;">
+          <div class="note reveal">
+            <h3>The one exception, stated exactly</h3>
+            <p>When a message is genuinely ambiguous, a cleaned copy of its wording can be checked more carefully. Before it goes anywhere, the identifying parts come out. What is left is the shape of the sentence, not a record of you, and it is not stored against your identity because your identity was never attached.</p>
+          </div>
+          <figure class="figure reveal" style="margin: 0; justify-items: start;">
+            <div class="redact" aria-label="Example: the same message before and after identifying details are removed">
+              <div class="redact-row">
+                <span class="fig-label">On your phone</span>
+                <p>Dear <mark>Kavy</mark>, your account <mark>XX1234</mark> is BLOCKED. Call <mark>+91 99XXXXXXXX</mark> and pay <mark>Rs.99</mark> at <mark>fake-bank.xyz</mark></p>
+              </div>
+              <div class="redact-row">
+                <span class="fig-label">What can leave</span>
+                <p>Dear <s>name</s>, your account <s>number</s> is BLOCKED. Call <s>phone</s> and pay <s>amount</s> at <s>link</s></p>
+              </div>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ░░░ STAYS / LEAVES ░░░ -->
-    <section class="section section--alt section--line">
+    <!-- ░░░ LEDGER ░░░ -->
+    <section class="section section--alt section--line" id="ledger">
       <div class="shell">
-        <div class="section-head">
+        <div class="head head--split">
           <h2>Plainly: what stays and what does not</h2>
+          <p class="lead">No fine print. Anything not listed here is simply never collected.</p>
         </div>
 
-        <div class="split">
-          <div class="card reveal">
-            <h3 style="margin-bottom: 1.1rem;">Stays on your phone</h3>
-            <ul class="checklist">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-                <span>The text of every message you receive</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-                <span>Your contacts and who you have paid before</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-                <span>Your payment history and the amounts in it</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-                <span>The fact that a call was in progress</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-                <span>Every risk reading it has ever produced for you</span>
-              </li>
+        <div class="ledger">
+          <div class="tone-safe reveal">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Stays on your phone</h3>
+            <ul>
+              <li>The text of every message you receive</li>
+              <li>Your contacts, and who you have paid before</li>
+              <li>Your payment history and the amounts in it</li>
+              <li>The fact that a call was in progress</li>
+              <li>Every risk reading it has ever produced for you</li>
             </ul>
           </div>
-
-          <div class="card reveal">
-            <h3 style="margin-bottom: 1.1rem;">Never sent, in any form</h3>
-            <ul class="checklist checklist--no">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                <span>Your name, your number or your UPI ID</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                <span>Your contact list</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                <span>Your balance, your bank or your account number</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                <span>Who you pay, how often, or how much</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                <span>Anything at all sold or handed to an advertiser</span>
-              </li>
+          <div class="tone-danger reveal">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>Never sent, in any form</h3>
+            <ul>
+              <li>Your name, your number or your UPI ID</li>
+              <li>Your contact list</li>
+              <li>Your balance, your bank or your account number</li>
+              <li>Who you pay, how often, or how much</li>
+              <li>Anything at all, sold or handed to an advertiser</li>
             </ul>
           </div>
-        </div>
-
-        <div class="callout reveal" style="margin-top: 1.5rem;">
-          <h3>The one exception, stated exactly</h3>
-          <p>When a message is genuinely ambiguous, a cleaned copy of the wording can be checked more carefully. Before it goes anywhere, the identifying parts are removed: names, phone numbers, account numbers, amounts and links. What is left is the shape of the sentence, not a record of you. It is not stored against your identity, because your identity was never attached to it.</p>
         </div>
       </div>
     </section>
 
     <!-- ░░░ PERMISSIONS ░░░ -->
-    <section class="section">
+    <section class="section" id="permissions">
       <div class="shell">
-        <div class="section-head">
+        <div class="head head--split">
           <h2>Why each permission is asked for</h2>
-          <p class="lead">An app that wants to read your messages should have to justify it in one sentence. Here are those sentences.</p>
+          <p class="lead">An app that wants to read your messages should justify it in one sentence. Here are those sentences, and what you lose if you say no.</p>
         </div>
 
-        <div class="signal-list">
-          <article class="signal reveal">
-            <span class="signal-ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>
-            </span>
-            <div>
-              <h3>Messages</h3>
-              <p>To spot the scam text before it turns into a payment. Read on the phone, never uploaded. Without it, the earliest and most useful warning disappears.</p>
-            </div>
-          </article>
-
-          <article class="signal reveal">
-            <span class="signal-ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.5 1.5V18a2 2 0 0 1-2.2 2A15 15 0 0 1 4 6.2 2 2 0 0 1 5 4z"/></svg>
-            </span>
-            <div>
-              <h3>Call state</h3>
-              <p>Only to know whether a call is happening while you pay. It does not record, listen to, or transcribe anything, and it does not care who is calling.</p>
-            </div>
-          </article>
-
-          <article class="signal reveal">
-            <span class="signal-ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </span>
-            <div>
-              <h3>Contacts</h3>
-              <p>To tell a stranger apart from someone you know, which is most of the difference between a normal payment and a dangerous one. The list stays on the device.</p>
-            </div>
-          </article>
-
-          <article class="signal reveal">
-            <span class="signal-ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg>
-            </span>
-            <div>
-              <h3>Nothing beyond that</h3>
-              <p>No location, no microphone, no camera outside of scanning a code, no photo library, no browsing history.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="callout callout--warn reveal" style="margin-top: 1.75rem;">
-          <h3>Turn any of it off</h3>
-          <p>Every permission can be refused, and WallUPI keeps working with whatever is left. Refuse message access and you lose the message warnings, but the payment checks carry on. Protection should degrade gracefully, not hold itself hostage.</p>
-        </div>
+        <table class="perm reveal">
+          <thead>
+            <tr><th scope="col">Permission</th><th scope="col">Why it is needed</th><th scope="col">If you refuse it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>Messages</strong></td>
+              <td data-label="Why it is needed">To spot the scam text before it turns into a payment. Read on the phone, never uploaded.</td>
+              <td data-label="If you refuse it">The earliest warnings stop. Payment checks carry on.</td>
+            </tr>
+            <tr>
+              <td><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.5 1.5V18a2 2 0 0 1-2.2 2A15 15 0 0 1 4 6.2 2 2 0 0 1 5 4z"/></svg>Call state</strong></td>
+              <td data-label="Why it is needed">Only to know whether a call is happening while you pay. It does not record, listen to or transcribe anything, and does not care who is calling.</td>
+              <td data-label="If you refuse it">The strongest scam signal is lost. Everything else still runs.</td>
+            </tr>
+            <tr>
+              <td><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Contacts</strong></td>
+              <td data-label="Why it is needed">To tell a stranger from someone you know, which is most of the difference between a normal payment and a dangerous one.</td>
+              <td data-label="If you refuse it">Telling strangers from people you know gets harder. Everything else still runs.</td>
+            </tr>
+            <tr class="perm-none">
+              <td><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg>Nothing else</strong></td>
+              <td data-label="Not requested">No location, no microphone, no camera beyond scanning a code, no photo library, no browsing history.</td>
+              <td data-label="If you refuse it">Nothing to refuse.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section class="section section--alt section--line">
-      <div class="shell">
-        <div class="cta-panel reveal">
+    <!-- ░░░ CTA ░░░ -->
+    <section class="section band">
+      <div class="shell cta reveal">
+        <div>
+          <span class="eyebrow">Proof, not promises</span>
           <h2>Check it yourself</h2>
-          <p class="lead">Install the demo, then turn off the network entirely. The message checking keeps working, which is the clearest proof of where it happens.</p>
-          <div class="btn-row">
-            <a href="download.html" class="btn btn-primary btn-lg">Get the app</a>
-            <a href="faq.html" class="btn btn-ghost btn-lg">Read the FAQ</a>
-          </div>
+          <p class="lead">Install the demo, then switch the network off entirely. The message checking keeps working, which is the clearest proof of where it happens.</p>
+        </div>
+        <div class="btn-row">
+          <a href="download.html" class="btn btn-primary btn-lg">Get the app</a>
+          <a href="faq.html" class="btn btn-ghost btn-lg">Read the FAQ</a>
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- ░░░ FOOTER ░░░ -->
   <footer class="footer">
     <div class="shell">
       <div class="footer-grid">
         <div>
           <a href="index.html" class="brand" aria-label="WallUPI home">
-            <svg class="brand-mark" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true">
-              <path class="mk-a" d="M5 7 L13 33 L20 16" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-              <path class="mk-b" d="M20 16 L27 33 L35 7" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+            <svg class="brand-mark" viewBox="14 96 532 368" width="34" height="24" aria-hidden="true">
+              <path class="mk-b" d="M284.1 200L344 308.7 454.5 103h85L352.5 445.4 244.5 266z"/>
+              <path class="mk-s" d="M327 276l17 32.7-35.9 66.3-20.3-34.8z"/>
+              <path class="mk-k" d="M20.5 103h96l109 194 58.6-97 42.9 76-108.1 181z"/>
             </svg>
             <span class="brand-word">Wall<span class="brand-upi">UPI</span></span>
           </a>
-          <p class="footer-tag">A scam-protection layer for UPI payments.</p>
+          <p class="footer-tag">A scam-protection layer that sits under the UPI apps you already use.</p>
+          <a class="footer-mail" href="mailto:wallupi.wallcorps@gmail.com">wallupi.wallcorps@gmail.com</a>
         </div>
+
         <div class="fcol">
           <h4>Product</h4>
           <a href="how-it-works.html">How it works</a>
-          <a href="features.html">Features</a>
+          <a href="features.html">What it catches</a>
           <a href="download.html">Get the app</a>
           <a href="https://youtu.be/XqIfhyUklsU?si=y0i6dIOzww9sLoVN" target="_blank" rel="noopener">Watch the demo</a>
         </div>
+
         <div class="fcol">
           <h4>Trust</h4>
           <a href="privacy.html">Privacy</a>
@@ -262,15 +272,17 @@
           <a href="faq.html">FAQ</a>
           <a href="https://forms.gle/36PhkhmYVPEP6Hi2A" target="_blank" rel="noopener">Take the survey</a>
         </div>
+
         <div class="fcol">
           <h4>Company</h4>
           <a href="coming-soon.html">About</a>
-          <a href="coming-soon.html">Contact</a>
+          <a href="mailto:wallupi.wallcorps@gmail.com">Contact</a>
           <a href="coming-soon.html">Terms and privacy policy</a>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <span>© 2026 Wall. WallUPI is a demonstration app. No real money moves.</span>
+        <span>© 2026 Wall. The WallUPI app is a demo UPI app and moves no real money. The safety layer is built for any UPI app.</span>
         <span>Built for <span class="upi-chip">UPI</span></span>
       </div>
     </div>
