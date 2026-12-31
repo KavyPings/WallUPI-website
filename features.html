@@ -14,6 +14,15 @@
   <meta property="og:title" content="Features · What WallUPI catches" />
   <meta property="og:description" content="The five signals WallUPI weighs, the scam scripts it recognises, how it sorts your inbox by risk, and how one report protects everyone." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://wallupi.dev/features.html" />
+  <meta property="og:url" content="https://wallupi.dev/features.html" />
+  <meta property="og:site_name" content="WallUPI" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:image" content="https://wallupi.dev/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WallUPI: a safety layer under every UPI payment. A red coin is held above a field of blue dots, labelled payment paused." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
@@ -36,17 +45,20 @@
       </a>
 
       <nav class="nav-drawer" id="navDrawer" aria-label="Main">
-        <a href="index.html"><span data-roll>Home</span></a>
         <a href="how-it-works.html"><span data-roll>How it works</span></a>
         <a href="features.html" aria-current="page"><span data-roll>Features</span></a>
+        <a href="partners.html"><span data-roll>For banks and UPI apps</span></a>
         <a href="privacy.html"><span data-roll>Privacy</span></a>
         <a href="safety.html"><span data-roll>Safety</span></a>
         <a href="faq.html"><span data-roll>FAQ</span></a>
-        <a href="download.html" class="nav-cta-mobile">Get the app</a>
+        <a href="about.html"><span data-roll>About</span></a>
+        <a href="download.html" class="nav-only-mobile">Get the app</a>
+        <a href="partners.html#pilot" class="nav-cta-mobile">Request a pilot</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="download.html" class="btn btn-primary btn-sm nav-cta-desktop">Get the app</a>
+        <a href="download.html" class="btn btn-ghost btn-sm nav-cta-desktop">Get the app</a>
+        <a href="partners.html#pilot" class="btn btn-primary btn-sm">Request a pilot</a>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
           <span></span><span></span><span></span>
         </button>
@@ -57,17 +69,18 @@
   <main id="main">
 
     <section class="page-head">
+      <canvas class="page-art" data-art="search" aria-hidden="true"></canvas>
       <div class="shell">
+        <div class="page-art-slot" aria-hidden="true"></div>
         <div>
-          <span class="eyebrow">Features</span>
           <h1>What it checks, and what it catches</h1>
         </div>
         <p class="lead">Two jobs running quietly all the time: read the situation around a payment, and read the messages that lead people into one.</p>
         <ul class="page-index">
-          <li><a href="#signals"><span>01</span>Five signals</a></li>
-          <li><a href="#cases"><span>02</span>Use cases</a></li>
-          <li><a href="#inbox"><span>03</span>Inbox</a></li>
-          <li><a href="#reports"><span>04</span>Shared reports</a></li>
+          <li><a href="#signals">Five signals</a></li>
+          <li><a href="#cases">Use cases</a></li>
+          <li><a href="#inbox">Inbox</a></li>
+          <li><a href="#reports">Shared reports</a></li>
         </ul>
       </div>
     </section>
@@ -76,35 +89,29 @@
     <section class="section" id="signals">
       <div class="shell aside-split">
         <div class="head">
-          <span class="eyebrow">Signals</span>
           <h2>Five things it weighs before money moves</h2>
           <p class="lead">None of them means fraud on its own. It is the combination that tells the story.</p>
         </div>
 
         <ol class="rows">
           <li class="reveal">
-            <span class="idx">01</span>
-            <div><h3>Who is receiving it</h3><span class="row-tag">Recipient</span></div>
+            <h3>Who is receiving it</h3>
             <p>Whether you have paid this person before, and whether anyone has already reported the ID as a scam.</p>
           </li>
           <li class="reveal">
-            <span class="idx">02</span>
-            <div><h3>Whether the amount fits you</h3><span class="row-tag">Amount</span></div>
+            <h3>Whether the amount fits you</h3>
             <p>Measured against how you normally pay, not a fixed limit. Your ordinary is the baseline.</p>
           </li>
           <li class="reveal">
-            <span class="idx">03</span>
-            <div><h3>Whether a call is connected</h3><span class="row-tag">Call state</span></div>
+            <h3>Whether a call is connected</h3>
             <p>Almost nobody is walked through a genuine payment by a stranger on the phone. Almost every victim is.</p>
           </li>
           <li class="reveal">
-            <span class="idx">04</span>
-            <div><h3>What recently arrived</h3><span class="row-tag">Messages</span></div>
+            <h3>What recently arrived</h3>
             <p>A threatening or urgent message tied to this same recipient turns a mild concern into a serious one.</p>
           </li>
           <li class="reveal">
-            <span class="idx">05</span>
-            <div><h3>How you got to the payment</h3><span class="row-tag">Route</span></div>
+            <h3>How you got to the payment</h3>
             <p>A code you scanned or a link you tapped carries more risk than an ID you typed in yourself.</p>
           </li>
         </ol>
@@ -116,7 +123,7 @@
       <div class="shell">
         <div class="head head--split">
           <h2>Use cases</h2>
-          <p class="lead">Fraud messages are not creative. The same six stories get recycled because they work. Pick one to see how WallUPI reads it, and compare it with the genuine message it imitates.</p>
+          <p class="lead">Fraud messages are not creative. The same ten stories get recycled because they work. Pick one to see how WallUPI reads it, and compare it with the genuine message it imitates.</p>
         </div>
 
         <div class="cases reveal" data-cases>
@@ -129,6 +136,10 @@
               <button class="case-tab" type="button" role="tab" id="tab-link" aria-controls="case-link" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Fake link</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
               <button class="case-tab" type="button" role="tab" id="tab-imposter" aria-controls="case-imposter" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></svg><span>“New number, it’s me”</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
               <button class="case-tab" type="button" role="tab" id="tab-collect" aria-controls="case-collect" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg><span>Approve to receive</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+              <button class="case-tab" type="button" role="tab" id="tab-arrest" aria-controls="case-arrest" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v4M12 15.5v.1"/></svg><span>Digital arrest</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+              <button class="case-tab" type="button" role="tab" id="tab-power" aria-controls="case-power" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg><span>Electricity cut-off</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+              <button class="case-tab" type="button" role="tab" id="tab-job" aria-controls="case-job" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg><span>Fake job</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+              <button class="case-tab" type="button" role="tab" id="tab-screen" aria-controls="case-screen" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 10h6M12.5 7.5 15 10l-2.5 2.5"/></svg><span>Screen sharing</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
             </div>
           </div>
 
@@ -335,6 +346,142 @@
               <p class="example-note">Illustrative example.</p>
             </div>
           </div>
+
+          <div class="cases-panel" role="tabpanel" id="case-arrest" aria-labelledby="tab-arrest" hidden>
+            <div class="case-body">
+              <span class="case-who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.5 1.5V18a2 2 0 0 1-2.2 2A15 15 0 0 1 4 6.2 2 2 0 0 1 5 4z"/></svg>Phone or video call</span>
+              <h3>You are under “digital arrest”</h3>
+              <p>A caller in uniform says your name is tied to a crime. You must stay on the video call, tell nobody, and pay to clear yourself. Indian police do not arrest anyone over a video call.</p>
+              <ol class="case-steps"><li>A message using police or court threats raises the reading</li><li>The account you are told to pay is almost always new to you</li><li>An unusually large amount adds weight</li></ol>
+              <div class="case-checks">
+                <div class="fig-label">The checks behind it</div>
+                <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg><div><strong>Recipient history</strong><span>Paid before or not</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3M9 13c6.7 0 6.7-10 0-10"/></svg><div><strong>Amount</strong><span>Compared with your usual</span></div></li></ul>
+              </div>
+            </div>
+            <div class="case-example" data-show="scam">
+              <div class="case-example-top">
+                <span class="fig-label">Example</span>
+                <div class="variant-toggle" role="group" aria-label="Show example">
+                  <button type="button" data-set="genuine" aria-pressed="false">Genuine</button>
+                  <button type="button" data-set="scam" aria-pressed="true">Scam</button>
+                </div>
+              </div>
+              <div class="case-example-body">
+                <div data-variant="scam">
+                  <div class="sms"><div class="sms-from"><b>+91 92XXXXXXXX</b><span>11:06</span></div><p>CBI NOTICE: A parcel in your name contains illegal items. You are under digital arrest. Join the video call now and do not inform anyone, or a warrant will be issued.</p></div>
+                  <div class="reads-as"><div class="fig-label">WallUPI reads it as</div><div class="verdict verdict--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg><div><strong>High risk</strong><span>authority threat</span></div><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></div></div>
+                  <div class="signal-tags"><span>Impersonates the police</span><span>Tells you to keep it secret</span><span>Creates false sense of urgency</span></div>
+                </div>
+                <div data-variant="genuine">
+                  <div class="sms"><div class="sms-from"><b>VM-CYBERD</b><span>10:30</span></div><p>There is no such thing as digital arrest. If you get such a call, hang up and report it on 1930.</p></div>
+                  <div class="reads-as"><div class="fig-label">WallUPI reads it as</div><div class="verdict verdict--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg><div><strong>Low risk</strong><span>a public safety notice</span></div><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></div></div>
+                </div>
+              </div>
+              <p class="example-note">Illustrative example.</p>
+            </div>
+          </div>
+
+          <div class="cases-panel" role="tabpanel" id="case-power" aria-labelledby="tab-power" hidden>
+            <div class="case-body">
+              <span class="case-who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>SMS, then a phone call</span>
+              <h3>Your power goes off tonight</h3>
+              <p>A text says last month’s bill was not updated and the supply will be cut within hours. The “officer” whose number it gives asks for a small payment first.</p>
+              <ol class="case-steps"><li>The deadline and the threat are read together</li><li>A personal mobile number posing as a power company stands out</li><li>Paying that number later brings the message back up</li></ol>
+              <div class="case-checks">
+                <div class="fig-label">The checks behind it</div>
+                <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg><div><strong>Message analysis</strong><span>On-device</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg><div><strong>Recipient link</strong><span>Sender tied to payee</span></div></li></ul>
+              </div>
+            </div>
+            <div class="case-example" data-show="scam">
+              <div class="case-example-top">
+                <span class="fig-label">Example</span>
+                <div class="variant-toggle" role="group" aria-label="Show example">
+                  <button type="button" data-set="genuine" aria-pressed="false">Genuine</button>
+                  <button type="button" data-set="scam" aria-pressed="true">Scam</button>
+                </div>
+              </div>
+              <div class="case-example-body">
+                <div data-variant="scam">
+                  <div class="sms"><div class="sms-from"><b>+91 98XXXXXXXX</b><span>20:52</span></div><p>Dear consumer, your electricity will be disconnected tonight at 9:30 pm as your last bill was not updated. Call our officer 98XXXXXXXX immediately.</p></div>
+                  <div class="reads-as"><div class="fig-label">WallUPI reads it as</div><div class="verdict verdict--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg><div><strong>High risk</strong><span>disconnection threat</span></div><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></div></div>
+                  <div class="signal-tags"><span>Threatens a cut-off</span><span>Creates false sense of urgency</span><span>Personal number posing as a company</span></div>
+                </div>
+                <div data-variant="genuine">
+                  <div class="sms"><div class="sms-from"><b>AD-POWERC</b><span>09:10</span></div><p>Your electricity bill of Rs.1,240 is due on 18 Jan. Pay in the app or at any counter.</p></div>
+                  <div class="reads-as"><div class="fig-label">WallUPI reads it as</div><div class="verdict verdict--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg><div><strong>Low risk</strong><span>an ordinary bill reminder</span></div><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></div></div>
+                </div>
+              </div>
+              <p class="example-note">Illustrative example.</p>
+            </div>
+          </div>
+
+          <div class="cases-panel" role="tabpanel" id="case-job" aria-labelledby="tab-job" hidden>
+            <div class="case-body">
+              <span class="case-who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>SMS or chat, then small payments</span>
+              <h3>Get paid to like videos</h3>
+              <p>The first tasks do pay, a little. Then you must “deposit” money to unlock better ones, and each deposit is larger than the last.</p>
+              <ol class="case-steps"><li>Easy pay for tiny tasks is a pattern the reader looks for</li><li>Being asked to pay in order to earn raises the reading</li><li>Each deposit usually goes to another new account</li></ol>
+              <div class="case-checks">
+                <div class="fig-label">The checks behind it</div>
+                <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg><div><strong>Message analysis</strong><span>On-device</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg><div><strong>Recipient history</strong><span>Paid before or not</span></div></li></ul>
+              </div>
+            </div>
+            <div class="case-example" data-show="scam">
+              <div class="case-example-top">
+                <span class="fig-label">Example</span>
+                <div class="variant-toggle" role="group" aria-label="Show example">
+                  <button type="button" data-set="genuine" aria-pressed="false">Genuine</button>
+                  <button type="button" data-set="scam" aria-pressed="true">Scam</button>
+                </div>
+              </div>
+              <div class="case-example-body">
+                <div data-variant="scam">
+                  <div class="sms"><div class="sms-from"><b>+91 73XXXXXXXX</b><span>13:25</span></div><p>Part-time job from home! Earn Rs.3,000 to 8,000 daily by liking videos. Pay a Rs.500 refundable deposit to activate your account today.</p></div>
+                  <div class="reads-as"><div class="fig-label">WallUPI reads it as</div><div class="verdict verdict--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg><div><strong>High risk</strong><span>job scam</span></div><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></div></div>
+                  <div class="signal-tags"><span>Promises easy income</span><span>Asks for a deposit first</span><span>Requests money transfer</span></div>
+                </div>
+                <div data-variant="genuine">
+                  <div class="sms"><div class="sms-from"><b>VK-HIREIN</b><span>12:40</span></div><p>Your interview for Store Associate is on Tuesday at 11 am. Bring a photo ID. We never charge applicants.</p></div>
+                  <div class="reads-as"><div class="fig-label">WallUPI reads it as</div><div class="verdict verdict--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg><div><strong>Low risk</strong><span>an interview reminder</span></div><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></div></div>
+                </div>
+              </div>
+              <p class="example-note">Illustrative example.</p>
+            </div>
+          </div>
+
+          <div class="cases-panel" role="tabpanel" id="case-screen" aria-labelledby="tab-screen" hidden>
+            <div class="case-body">
+              <span class="case-who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.5 1.5V18a2 2 0 0 1-2.2 2A15 15 0 0 1 4 6.2 2 2 0 0 1 5 4z"/></svg>Phone call</span>
+              <h3>Install this so I can help you</h3>
+              <p>A “support agent” asks you to install a screen-sharing app. Once it is running, they can see your codes and PIN as you type them.</p>
+              <ol class="case-steps"><li>A message asking you to install a support app is flagged</li><li>Paying while the call is still connected raises the reading</li><li>A first payment to the “agent” adds weight</li></ol>
+              <div class="case-checks">
+                <div class="fig-label">The checks behind it</div>
+                <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg><div><strong>Message analysis</strong><span>On-device</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.5 1.5V18a2 2 0 0 1-2.2 2A15 15 0 0 1 4 6.2 2 2 0 0 1 5 4z"/></svg><div><strong>Call state</strong><span>Is a call connected</span></div></li></ul>
+              </div>
+            </div>
+            <div class="case-example" data-show="scam">
+              <div class="case-example-top">
+                <span class="fig-label">Example</span>
+                <div class="variant-toggle" role="group" aria-label="Show example">
+                  <button type="button" data-set="genuine" aria-pressed="false">Genuine</button>
+                  <button type="button" data-set="scam" aria-pressed="true">Scam</button>
+                </div>
+              </div>
+              <div class="case-example-body">
+                <div data-variant="scam">
+                  <div class="sms"><div class="sms-from"><b>+91 89XXXXXXXX</b><span>15:48</span></div><p>Your refund is pending. Install the support app from this link and share the 9-digit code with our executive on the call to receive Rs.4,999.</p></div>
+                  <div class="reads-as"><div class="fig-label">WallUPI reads it as</div><div class="verdict verdict--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg><div><strong>High risk</strong><span>remote access request</span></div><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></div></div>
+                  <div class="signal-tags"><span>Asks you to install an app</span><span>Asks for a one-time code</span><span>Fake refund claim</span></div>
+                </div>
+                <div data-variant="genuine">
+                  <div class="sms"><div class="sms-from"><b>JD-PAYAPP</b><span>15:30</span></div><p>Your refund of Rs.499 has been processed and will reach your bank in 3 days. No action needed.</p></div>
+                  <div class="reads-as"><div class="fig-label">WallUPI reads it as</div><div class="verdict verdict--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg><div><strong>Low risk</strong><span>a refund notice, nothing asked</span></div><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></div></div>
+                </div>
+              </div>
+              <p class="example-note">Illustrative example. WallUPI reads the message and the call. It does not detect the screen-sharing app itself.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -343,9 +490,8 @@
     <section class="section" id="inbox">
       <div class="shell split split--media-left">
         <div class="reveal">
-          <span class="eyebrow">Inbox</span>
           <h2>Your whole inbox, sorted by risk</h2>
-          <p class="lead" style="margin-top: 1.1rem;">Scam messages sit in the same list as your real bank alerts, written to look identical. WallUPI reads through them on the phone and marks the difference, so the dangerous ones stop blending in.</p>
+          <p class="lead" style="margin-top: 1.1rem;">WallUPI reads English, Hinglish, Hindi, Tamil, Telugu, Bengali and Marathi. Scam messages sit in the same list as your real bank alerts, written to look identical. WallUPI reads through them on the phone and marks the difference, so the dangerous ones stop blending in.</p>
           <ul class="reads">
             <li class="tone-safe"><b>5%</b><span>A genuine credit alert from your bank passes through unmarked.</span></li>
             <li class="tone-danger"><b>92%</b><span>A blocked-account demand with a fake link is flagged, reasons attached.</span></li>
@@ -420,7 +566,6 @@
     <section class="section band">
       <div class="shell cta reveal">
         <div>
-          <span class="eyebrow">Test it, don’t trust it</span>
           <h2>Try it against a real scam script</h2>
           <p class="lead">The demo includes the scam messages above, so you can watch the check run instead of taking our word for it.</p>
         </div>
@@ -455,7 +600,7 @@
           <a href="how-it-works.html">How it works</a>
           <a href="features.html">What it catches</a>
           <a href="download.html">Get the app</a>
-          <a href="https://youtu.be/XqIfhyUklsU?si=y0i6dIOzww9sLoVN" target="_blank" rel="noopener">Watch the demo</a>
+          <a href="index.html#demo-video">Watch the demo</a>
         </div>
 
         <div class="fcol">
@@ -468,7 +613,8 @@
 
         <div class="fcol">
           <h4>Company</h4>
-          <a href="coming-soon.html">About</a>
+          <a href="about.html">About</a>
+          <a href="partners.html">For banks and UPI apps</a>
           <a href="mailto:wallupi.wallcorps@gmail.com">Contact</a>
           <a href="coming-soon.html">Terms and privacy policy</a>
         </div>

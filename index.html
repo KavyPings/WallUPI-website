@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WallUPI · A safety layer under every UPI payment</title>
-  <meta name="description" content="WallUPI is a scam-protection layer for UPI. It sits underneath the payment apps you already use, spots a suspicious transfer as it happens, and stops it before your money is gone." />
+  <meta name="description" content="WallUPI is a scam-protection layer for UPI. It sits underneath the payment apps you already use, spots a suspicious transfer as it happens, and pauses it so you can think before your money is gone." />
   <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
   <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png" />
   <link rel="shortcut icon" href="favicon/favicon.ico" />
@@ -12,8 +12,20 @@
   <link rel="manifest" href="favicon/site.webmanifest" />
   <meta name="theme-color" content="#F7F6F2" />
   <meta property="og:title" content="WallUPI · A safety layer under every UPI payment" />
-  <meta property="og:description" content="WallUPI is a scam-protection layer for UPI. It sits underneath the payment apps you already use, spots a suspicious transfer as it happens, and stops it before your money is gone." />
+  <meta property="og:description" content="WallUPI is a scam-protection layer for UPI. It sits underneath the payment apps you already use, spots a suspicious transfer as it happens, and pauses it so you can think before your money is gone." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://wallupi.dev/" />
+  <meta property="og:url" content="https://wallupi.dev/" />
+  <meta property="og:site_name" content="WallUPI" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:image" content="https://wallupi.dev/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WallUPI: a safety layer under every UPI payment. A payment is held on a dotted safety layer." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"WallUPI","url":"https://wallupi.dev/","logo":"https://wallupi.dev/favicon/web-app-manifest-512x512.png","email":"wallupi.wallcorps@gmail.com","description":"A scam-protection layer for UPI apps.","founder":[{"@type":"Person","name":"Kavy Khilrani"},{"@type":"Person","name":"Arhan Sapra"},{"@type":"Person","name":"Aditya Srivastava"}]}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
@@ -36,17 +48,20 @@
       </a>
 
       <nav class="nav-drawer" id="navDrawer" aria-label="Main">
-        <a href="index.html" aria-current="page"><span data-roll>Home</span></a>
         <a href="how-it-works.html"><span data-roll>How it works</span></a>
         <a href="features.html"><span data-roll>Features</span></a>
+        <a href="partners.html"><span data-roll>For banks and UPI apps</span></a>
         <a href="privacy.html"><span data-roll>Privacy</span></a>
         <a href="safety.html"><span data-roll>Safety</span></a>
         <a href="faq.html"><span data-roll>FAQ</span></a>
-        <a href="download.html" class="nav-cta-mobile">Get the app</a>
+        <a href="about.html"><span data-roll>About</span></a>
+        <a href="download.html" class="nav-only-mobile">Get the app</a>
+        <a href="partners.html#pilot" class="nav-cta-mobile">Request a pilot</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="download.html" class="btn btn-primary btn-sm nav-cta-desktop">Get the app</a>
+        <a href="download.html" class="btn btn-ghost btn-sm nav-cta-desktop">Get the app</a>
+        <a href="partners.html#pilot" class="btn btn-primary btn-sm">Request a pilot</a>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
           <span></span><span></span><span></span>
         </button>
@@ -60,131 +75,67 @@
     <section class="hero">
       <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="shell">
-        <span class="eyebrow">A scam-protection layer for UPI apps</span>
-        <h1>A safety layer under <em>every</em> UPI payment</h1>
-        <p class="lead">It sits under the payment apps you already use, and stops a suspicious transfer before your money is gone.</p>
-        <div class="btn-row">
-          <a href="download.html" class="btn btn-primary btn-lg">Get the app</a>
-          <a href="#check" class="btn btn-ghost btn-lg">Watch a check run</a>
-        </div>
-
-        <ul class="hero-facts">
-          <li><b>5 signals</b><span>weighed before any money moves</span></li>
-          <li><b>4 levels</b><span>of response, from silent to paused</span></li>
-          <li><b>On-device</b><span>message checks, nothing uploaded</span></li>
-          <li><b>₹0</b><span>at stake while you try the demo</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ░░░ LIVE CHECK ░░░ -->
-    <section class="section" id="check">
-      <div class="shell check-demo">
-        <div class="reveal">
-          <span class="eyebrow">A check, frame by frame</span>
-          <h2>What happens between tap and transfer</h2>
-          <p class="lead" style="margin-top: 1.1rem;">The payment from the demo that ends in a full stop: ₹2,200 to a number that just texted a fake KYC warning, with a call still connected.</p>
-
-          <ol class="steps-list" data-check-steps>
-            <li><strong>Reads the payment</strong><p>Who it is going to, how much, and how you arrived at the screen.</p></li>
-            <li><strong>Weighs the situation</strong><p>Each signal that fits adds weight. No single one decides alone.</p></li>
-            <li><strong>Speaks at the right volume</strong><p>Here everything points the same way, so the payment is held.</p></li>
-          </ol>
-
-          <button class="check-replay" type="button" data-check-replay>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-            Replay the check
-          </button>
-        </div>
-
-        <div class="reveal">
-          <p class="sr-only">Illustration: a ₹2,200 payment is checked. Four signals are found, a suspicious message from the recipient, an active call, an unknown recipient and little payment history, and the risk reading climbs to 100, so the payment is paused.</p>
-          <div class="check" data-check data-level="0" aria-hidden="true">
-            <div class="check-top">
-              <span>WallUPI · payment check</span>
-              <span class="check-live">Live</span>
-            </div>
-            <div class="check-pay">
-              <div><small>Paying</small><b>+91 99XXXXXXXX</b></div>
-              <div><small>Amount</small><b class="check-amt">₹2,200</b></div>
-            </div>
-            <ul class="check-sigs">
-              <li class="check-sig" style="--w: 100%" data-add="36">
-                <i></i><span>Suspicious SMS from this number<small>“Your bank account has been BLOCKED…”</small></span><span class="w"></span>
-              </li>
-              <li class="check-sig" style="--w: 79%" data-add="29">
-                <i></i><span>Call still connected<small>Being talked through a payment</small></span><span class="w"></span>
-              </li>
-              <li class="check-sig" style="--w: 68%" data-add="24">
-                <i></i><span>Unknown recipient<small>Never paid before</small></span><span class="w"></span>
-              </li>
-              <li class="check-sig" style="--w: 30%" data-add="11">
-                <i></i><span>Limited history<small>Little to compare this payment against</small></span><span class="w"></span>
-              </li>
-            </ul>
-            <div class="check-score">
-              <div class="check-score-row">
-                <div><small>Risk reading</small><span class="check-num" data-check-num>0</span></div>
-                <span class="check-verdict" data-check-verdict>Waiting</span>
-              </div>
-              <div class="check-meter"><span></span></div>
-            </div>
+        <div class="hero-copy">
+          <h1>A safety layer under <em>every</em> UPI payment</h1>
+          <p class="lead">It sits under the payment apps you already use, and pauses a suspicious transfer so you can think before your money is gone.</p>
+          <div class="btn-row">
+            <a href="partners.html#pilot" class="btn btn-primary btn-lg">Request a pilot</a>
+            <a href="#try" class="btn btn-ghost btn-lg">Try the demo</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ░░░ WHERE IT SITS ░░░ -->
-    <section class="section section--alt section--line">
+    <!-- ░░░ INTERACTIVE DEMO ░░░ -->
+    <section class="section section--alt section--line" id="try">
       <div class="shell">
-        <div class="showcase reveal">
-          <div class="showcase-fig">
-            <div>
-              <div class="fig-label">Where the check happens</div>
-              <p class="fig-sub">Between your tap and the bank</p>
-            </div>
+        <div class="head head--split">
+          <h2>Turn a normal payment into a scam</h2>
+          <p class="lead">Switch on what the scammer does and watch the warning change. One sign alone rarely means much. Together they do.</p>
+        </div>
 
-            <div class="flow">
-              <div class="flow-zone">
-                <span class="flow-zone-label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
-                  Your phone
-                </span>
-                <div class="flow-node">
-                  <strong>Your payment app</strong>
-                  <span>You tap pay</span>
-                </div>
-                <div class="flow-link"><span>payment <br>request</span><i class="flow-wire"></i></div>
-                <div class="flow-node flow-node--key">
-                  <strong>WallUPI</strong>
-                  <span>Weighs it in an instant</span>
-                </div>
+        <div class="sim" data-sim>
+          <fieldset class="sim-controls">
+            <legend>What is happening right now?</legend>
+            <label class="sim-toggle">
+              <input type="checkbox" role="switch" data-sim-key="call" />
+              <span class="sim-switch" aria-hidden="true"></span>
+              <span class="sim-text"><strong>On a call</strong><small>Someone is talking you through it</small></span>
+            </label>
+            <label class="sim-toggle">
+              <input type="checkbox" role="switch" data-sim-key="payee" />
+              <span class="sim-switch" aria-hidden="true"></span>
+              <span class="sim-text"><strong>New payee</strong><small>You have never paid this person</small></span>
+            </label>
+            <label class="sim-toggle">
+              <input type="checkbox" role="switch" data-sim-key="sms" />
+              <span class="sim-switch" aria-hidden="true"></span>
+              <span class="sim-text"><strong>Scam SMS</strong><small>“Your account is BLOCKED. Pay ₹99 now.”</small></span>
+            </label>
+            <p class="sim-note">Made-up scores, for illustration only. The app weighs more than this and does it differently.</p>
+          </fieldset>
+
+          <div class="sim-screen" data-sim-screen data-level="1">
+            <div class="sim-pay">
+              <div><small>Paying</small><b data-sim-to>Rahul</b></div>
+              <div><small>Amount</small><b>₹2,200</b></div>
+            </div>
+            <div class="sim-score">
+              <div class="sim-score-row">
+                <div><small>Risk score</small><span class="sim-num" data-sim-num>8</span></div>
+                <strong class="sim-verdict" data-sim-verdict>Nothing to flag</strong>
               </div>
-              <div class="flow-link"><span>cleared <br>to send</span><i class="flow-wire" style="--d: 1.3s"></i></div>
-              <div class="flow-node flow-node--end">
-                <strong>UPI and your bank</strong>
-                <span>Money moves, and it is final</span>
-              </div>
+              <div class="sim-meter" aria-hidden="true"><span data-sim-meter style="transform: scaleX(.08)"></span></div>
             </div>
-
-            <div class="legend">
-              <span><i></i>What you already use</span>
-              <span><i class="k"></i>WallUPI safety layer</span>
-              <span><i class="z"></i>Runs on your phone</span>
+            <div class="sim-message">
+              <p data-sim-message>The payment goes through. You would not see WallUPI at all.</p>
+              <label class="sim-ack" data-sim-ack hidden><input type="checkbox" data-sim-ackbox /> I have read this and still want to pay</label>
             </div>
-          </div>
-
-          <div class="showcase-copy">
-            <span class="eyebrow">Not another payment app</span>
-            <h2>The layer in between</h2>
-            <p class="lead">You keep paying the way you always have. WallUPI watches the moment the money is about to move, and speaks up only when something is wrong.</p>
-            <dl class="spec">
-              <div><dt>Runs on</dt><dd>Your Android phone</dd></div>
-              <div><dt>Changes how you pay</dt><dd>Not at all</dd></div>
-              <div><dt>Steps in</dt><dd>Before the transfer, never after</dd></div>
-              <div><dt>Built for</dt><dd>Any UPI app that adds the layer</dd></div>
-            </dl>
-            <p class="spec-note">The app you can download is a demonstration UPI app, so you can watch the layer work in a real payment sequence without real money. The layer itself is built for other UPI apps to use.</p>
+            <div class="sim-actions">
+              <button class="btn btn-ghost" type="button" data-sim-cancel>Cancel</button>
+              <button class="btn btn-primary" type="button" data-sim-pay>Pay ₹2,200</button>
+            </div>
+            <p class="sr-only" role="status" data-sim-live></p>
           </div>
         </div>
       </div>
@@ -195,7 +146,6 @@
       <div class="shell">
         <div class="head head--split">
           <div>
-            <span class="eyebrow">Anatomy of a UPI scam</span>
             <h2>Scams don’t win because people are careless</h2>
           </div>
           <p class="lead">They win because they are fast, and because they arrive dressed as something official. Almost every one runs the same four beats.</p>
@@ -224,7 +174,7 @@
         </ol>
 
         <div class="verdict-line">
-          <p>Every beat is designed to stop you thinking. WallUPI’s whole job is one clear, factual interruption between the rush and the loss.</p>
+          <p>You keep paying the way you always have. WallUPI adds one clear, factual interruption between the rush and the loss.</p>
           <a href="how-it-works.html" class="arrow-link" style="color: var(--key-accent);">
             How the interruption works
             <span class="arrow-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
@@ -233,8 +183,73 @@
       </div>
     </section>
 
-    <!-- ░░░ WHERE TO NEXT ░░░ -->
+    <!-- ░░░ LANGUAGES ░░░ -->
+    <section class="section" id="languages">
+      <div class="shell langs" data-langs>
+        <div>
+          <h2>The same scam, in the language it arrives in</h2>
+          <p class="lead">WallUPI reads messages in English, Hinglish, Hindi, Tamil, Telugu, Bengali and Marathi. Pick one to see the same electricity scam.</p>
+          <div class="langs-pick" role="group" aria-label="Message language">
+            <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" lang="hi-Latn" data-lang="hi-Latn" aria-pressed="false">Hinglish</button>
+            <button type="button" lang="hi" data-lang="hi" aria-pressed="false">हिन्दी<small lang="en">Hindi</small></button>
+            <button type="button" lang="ta" data-lang="ta" aria-pressed="false">தமிழ்<small lang="en">Tamil</small></button>
+            <button type="button" lang="te" data-lang="te" aria-pressed="false">తెలుగు<small lang="en">Telugu</small></button>
+            <button type="button" lang="bn" data-lang="bn" aria-pressed="false">বাংলা<small lang="en">Bengali</small></button>
+            <button type="button" lang="mr" data-lang="mr" aria-pressed="false">मराठी<small lang="en">Marathi</small></button>
+          </div>
+        </div>
+        <div class="langs-msg" aria-live="polite">
+          <div class="sms-from"><b>+91 98XXXXXXXX</b><span>20:52</span></div>
+            <p lang="en" data-lang-msg="en">Your electricity will be cut tonight at 9:30. Pay ₹10 now to update your bill. Call the officer.</p>
+            <p lang="hi-Latn" data-lang-msg="hi-Latn" hidden>Aaj raat 9:30 baje aapki bijli kat jayegi. Bill update karne ke liye abhi ₹10 bhejiye. Officer ko call karein.</p>
+            <p lang="hi" data-lang-msg="hi" hidden>आज रात 9:30 बजे आपकी बिजली काट दी जाएगी। बिल अपडेट करने के लिए अभी ₹10 भेजें। अधिकारी को कॉल करें।</p>
+            <p lang="ta" data-lang-msg="ta" hidden>இன்று இரவு 9:30 மணிக்கு உங்கள் மின்சாரம் துண்டிக்கப்படும். பில்லைப் புதுப்பிக்க இப்போதே ₹10 அனுப்புங்கள். அதிகாரியை அழைக்கவும்.</p>
+            <p lang="te" data-lang-msg="te" hidden>ఈ రాత్రి 9:30 గంటలకు మీ కరెంటు కట్ చేస్తారు. బిల్లు అప్‌డేట్ చేయడానికి ఇప్పుడే ₹10 పంపండి. అధికారికి కాల్ చేయండి.</p>
+            <p lang="bn" data-lang-msg="bn" hidden>আজ রাত ৯:৩০-এ আপনার বিদ্যুৎ সংযোগ কেটে দেওয়া হবে। বিল আপডেট করতে এখনই ₹১০ পাঠান। অফিসারকে কল করুন।</p>
+            <p lang="mr" data-lang-msg="mr" hidden>आज रात्री 9:30 वाजता तुमची वीज तोडली जाईल. बिल अपडेट करण्यासाठी आत्ताच ₹10 पाठवा. अधिकाऱ्याला कॉल करा.</p>
+          <p class="langs-note">Example message, written for this page.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ DEMO VIDEO ░░░ -->
+    <section class="section section--alt section--line" id="demo-video">
+      <div class="shell film">
+        <div>
+          <h2>See the app in use</h2>
+          <p class="lead">A two-minute screen recording: signing in, opening the inbox, then paying with a call simulated and with the network off.</p>
+          <p class="film-note">No real money moves in the demo app. Private messages and phone numbers are blurred. The recording shows an earlier version.</p>
+          <div class="btn-row">
+            <a href="download.html" class="btn btn-primary btn-lg">Get the app</a>
+          </div>
+        </div>
+        <div class="film-frame">
+          <video controls playsinline preload="metadata" width="290" height="640" poster="assets/wallupi-demo-poster.jpg" aria-label="WallUPI demo app, screen recording, about 2 minutes">
+            <source src="assets/wallupi-demo.mp4" type="video/mp4" />
+            <a href="assets/wallupi-demo.mp4">Download the demo video</a>
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ PARTNERS ░░░ -->
     <section class="section">
+      <div class="shell cta">
+        <div>
+          <h2>Run a bank or UPI app?</h2>
+          <p class="lead">Your customers get the warning inside the app they already use. Start with a pilot that scores payments silently, so you can judge it before anyone sees a warning.</p>
+          <p class="cta-fine">WallUPI is incubated at the Innovation Centre, Manipal Institute of Technology, Manipal. <a href="about.html" class="text-link">Meet the founders</a></p>
+        </div>
+        <div class="btn-row">
+          <a href="partners.html#pilot" class="btn btn-primary btn-lg">Request a pilot</a>
+          <a href="partners.html" class="btn btn-ghost btn-lg">How it works for you</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ WHERE TO NEXT ░░░ -->
+    <section class="section section--alt section--line">
       <div class="shell">
         <div class="head head--split">
           <h2>Go deeper, one question at a time</h2>
@@ -244,7 +259,7 @@
         <ul class="index-grid">
           <li class="reveal">
             <a href="how-it-works.html">
-              <span class="idx">01 / How it works</span>
+              <span class="idx">How it works</span>
               <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="15" width="10" height="10"/><rect x="28" y="15" width="10" height="10" fill="currentColor"/><path d="M12 20h16"/><path d="m24 16 4 4-4 4"/><circle cx="20" cy="8" r="3"/><path d="M20 11v9"/></svg>
               <h3>When it steps in</h3>
               <p>Three checkpoints, one reading, and four levels of response.</p>
@@ -253,25 +268,25 @@
           </li>
           <li class="reveal">
             <a href="features.html">
-              <span class="idx">02 / Features</span>
+              <span class="idx">Features</span>
               <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="10"/><circle cx="20" cy="20" r="3" fill="currentColor"/><path d="M20 3v6M37 20h-6"/></svg>
               <h3>What it catches</h3>
-              <p>The signals it weighs and the six scam scripts it recognises.</p>
+              <p>The signals it weighs and the ten scam scripts it recognises.</p>
               <span class="arrow-link">Read <span class="arrow-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
             </a>
           </li>
           <li class="reveal">
             <a href="privacy.html">
-              <span class="idx">03 / Privacy</span>
+              <span class="idx">Privacy</span>
               <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="2" width="22" height="36" rx="3"/><rect x="15" y="18" width="10" height="8"/><path d="M17 18v-3a3 3 0 0 1 6 0v3"/><path d="M18 33h4"/></svg>
               <h3>Where your data goes</h3>
-              <p>Messages are read on your phone. Here is exactly what never leaves.</p>
+              <p>Messages are read on your phone. See what stays there, and why.</p>
               <span class="arrow-link">Read <span class="arrow-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
             </a>
           </li>
           <li class="reveal">
             <a href="safety.html">
-              <span class="idx">04 / Safety</span>
+              <span class="idx">Safety</span>
               <svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="7"/><path d="m8 8 7 7M32 8l-7 7M8 32l7-7M32 32l-7-7"/></svg>
               <h3>If it happens to you</h3>
               <p>Six rules that work without any app, and the first hour after a loss.</p>
@@ -283,10 +298,9 @@
     </section>
 
     <!-- ░░░ CTA ░░░ -->
-    <section class="section section--alt section--line">
+    <section class="section section--line">
       <div class="shell cta reveal">
         <div>
-          <span class="eyebrow">Shape what it checks next</span>
           <h2>Tell us what nearly caught you</h2>
           <p class="lead">WallUPI is built around real scams that real people have seen. A few minutes of your experience changes what it looks for.</p>
           <p class="cta-fine">Takes about three minutes. No sign-in needed.</p>
@@ -322,7 +336,7 @@
           <a href="how-it-works.html">How it works</a>
           <a href="features.html">What it catches</a>
           <a href="download.html">Get the app</a>
-          <a href="https://youtu.be/XqIfhyUklsU?si=y0i6dIOzww9sLoVN" target="_blank" rel="noopener">Watch the demo</a>
+          <a href="#demo-video">Watch the demo</a>
         </div>
 
         <div class="fcol">
@@ -335,7 +349,8 @@
 
         <div class="fcol">
           <h4>Company</h4>
-          <a href="coming-soon.html">About</a>
+          <a href="about.html">About</a>
+          <a href="partners.html">For banks and UPI apps</a>
           <a href="mailto:wallupi.wallcorps@gmail.com">Contact</a>
           <a href="coming-soon.html">Terms and privacy policy</a>
         </div>

@@ -1,14 +1,12 @@
 /* ═══════════════════════════════════════════════════════════
    WallUPI site behaviour
-   No dependencies. Reveals, the hero field and the live check
-   all pause when they are off screen.
+   No dependencies.
    ═══════════════════════════════════════════════════════════ */
 
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement;
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
   /* ── sticky nav border ─────────────────────────────── */
@@ -44,7 +42,7 @@
     });
     drawer.addEventListener('click', function (e) { if (e.target.closest('a')) closeDrawer(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
-    window.matchMedia('(min-width: 1021px)').addEventListener('change', closeDrawer);
+    window.matchMedia('(min-width: 1301px)').addEventListener('change', closeDrawer);
   }
 
   /* ── scroll reveal ─────────────────────────────────────
@@ -124,225 +122,479 @@
     el.appendChild(frag);
   });
 
-  /* ── hero signal field ─────────────────────────────────
-     A drifting network behind the hero. Colour and strength
-     come from CSS tokens, tuned to read clearly on the light
-     paper. Nearby points thread to the pointer.             */
+  /* ── hero: network above, safety layer below ───────────
+     Payments leave the drifting network and drop onto a dotted
+     surface. Ordinary ones pass through. A suspicious one is
+     held there, then released. Plain 2D canvas, no library.   */
 
   var canvas = document.querySelector('.hero-canvas');
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
-    var pts = [];
-    var raf = null;
-    var w = 0, h = 0;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var heroCopy = document.querySelector('.hero-copy');
+    var BLUE = '42,77,176', NAVY = '30,56,120', RED = '180,35,24';
+    var LOOP = 11, LINK = 140, REACH = 180, ROWS = 24, FALL = 1.5;
+    var w = 0, h = 0, cx = 0, top = 0, box = null, gap = 34, pts = [];
+    var clock = 0, last = 0, raf = null;
     var pointer = { x: -9999, y: -9999 };
-    var tone = { rgb: '30,56,120', dot: 0.55, line: 0.24 };
 
-    var readTone = function () {
-      var cs = getComputedStyle(root);
-      tone.rgb = (cs.getPropertyValue('--field-rgb') || '30,56,120').trim().replace(/\s+/g, '');
-      tone.dot = parseFloat(cs.getPropertyValue('--field-dot')) || 0.55;
-      tone.line = parseFloat(cs.getPropertyValue('--field-line')) || 0.24;
+    /* u: across the layer, -1 to 1. r: row, 0 is the far edge */
+    var PAYMENTS = [
+      { at: 0,   u: -0.62, r: 11 }, { at: 0,   u: 0.62, r: 11 },
+      { at: 2,   u: -0.34, r: 15 }, { at: 2,   u: 0.34, r: 15 },
+      { at: 4.2, u: 0,     r: 14, held: 3.6 }
+    ];
+
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+
+    /* perspective: how big things are on a given row */
+    var FAR = 0.26;
+    var rowScale = function (r) { return 1 / (1 + (1 - r / (ROWS - 1)) * (1 / FAR - 1)); };
+    var place = function (x, r) {
+      var s = rowScale(r);
+      var side = (x - cx) / (w / 2);
+      return top + (h + 24 - top) * (s - FAR) / (1 - FAR) + side * side * 46 * (1 - s * 0.5);
     };
 
     var size = function () {
-      var rect = canvas.getBoundingClientRect();
-      w = rect.width; h = rect.height;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var r = canvas.getBoundingClientRect(), c = heroCopy.getBoundingClientRect();
+      w = r.width; h = r.height; cx = w / 2;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var target = Math.round(Math.min(90, Math.max(26, (w * h) / 13000)));
+      top = c.bottom - r.top + 34;
+      box = { y: (c.top + c.bottom) / 2 - r.top, rx: Math.min(w * 0.5, 620), ry: c.height * 0.62 };
+      gap = w < 700 ? 26 : 34;
+      var target = Math.round(Math.min(90, Math.max(24, (w * top) / 11000)));
       pts = [];
-      for (var i = 0; i < target; i++) {
+      /* one point per cell of a loose grid, so no corner is empty */
+      var cols = Math.max(4, Math.round(Math.sqrt(target * w / top))), rows = Math.ceil(target / cols);
+      for (var i = 0; i < cols * rows; i++) {
         pts.push({
-          x: Math.random() * w, y: Math.random() * h,
+          x: (i % cols + Math.random()) * w / cols, y: (Math.floor(i / cols) + Math.random()) * top / rows,
           vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
-          r: Math.random() * 1.6 + 0.9
+          r: Math.random() * 1.6 + 1
         });
       }
     };
 
-    var LINK = 140, REACH = 180;
+    /* the network steps back behind the words and near the layer */
+    var strength = function (x, y) {
+      var dx = (x - cx) / box.rx, dy = (y - box.y) / box.ry;
+      return (0.14 + 0.86 * clamp((Math.sqrt(dx * dx + dy * dy) - 0.55) / 0.6)) * clamp((top + 10 - y) / 90);
+    };
 
-    var draw = function (move) {
-      ctx.clearRect(0, 0, w, h);
-      var head = 'rgba(' + tone.rgb + ',';
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i];
+    var line = function (x1, y1, x2, y2, a) {
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+      ctx.strokeStyle = 'rgba(' + NAVY + ',' + a.toFixed(3) + ')';
+      ctx.stroke();
+    };
+
+    var drawNetwork = function (move) {
+      ctx.lineWidth = 1;
+      var i, j, p, o, d;
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i];
         if (move) {
           p.x += p.vx; p.y += p.vy;
           if (p.x < -20) p.x = w + 20; else if (p.x > w + 20) p.x = -20;
-          if (p.y < -20) p.y = h + 20; else if (p.y > h + 20) p.y = -20;
+          if (p.y < -20) p.y = top; else if (p.y > top) p.y = -20;
         }
-
-        for (var j = i + 1; j < pts.length; j++) {
-          var o = pts[j];
-          var dx = p.x - o.x, dy = p.y - o.y;
-          var d2 = dx * dx + dy * dy;
-          if (d2 > LINK * LINK) continue;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y); ctx.lineTo(o.x, o.y);
-          ctx.strokeStyle = head + (tone.line * (1 - Math.sqrt(d2) / LINK)).toFixed(3) + ')';
-          ctx.lineWidth = 1;
-          ctx.stroke();
+        p.k = strength(p.x, p.y);
+      }
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i];
+        for (j = i + 1; j < pts.length; j++) {
+          o = pts[j];
+          d = Math.hypot(p.x - o.x, p.y - o.y);
+          if (d < LINK) line(p.x, p.y, o.x, o.y, 0.26 * (1 - d / LINK) * Math.min(p.k, o.k));
         }
-
-        var px = p.x - pointer.x, py = p.y - pointer.y;
-        var pd = Math.sqrt(px * px + py * py);
-        if (pd < REACH) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y); ctx.lineTo(pointer.x, pointer.y);
-          ctx.strokeStyle = head + (tone.line * 1.8 * (1 - pd / REACH)).toFixed(3) + ')';
-          ctx.stroke();
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = head + tone.dot + ')';
+        d = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+        if (d < REACH) line(p.x, p.y, pointer.x, pointer.y, 0.42 * (1 - d / REACH) * p.k);
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + NAVY + ',' + (0.6 * p.k).toFixed(3) + ')';
         ctx.fill();
       }
     };
 
-    var frame = function () { draw(true); raf = requestAnimationFrame(frame); };
-    var start = function () { if (!reduceMotion && raf === null) raf = requestAnimationFrame(frame); };
-    var stop = function () { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } };
-
-    readTone();
-    size();
-    if (reduceMotion) draw(false); else start();
-
-    var hero = canvas.parentElement;
-    hero.addEventListener('pointermove', function (e) {
-      var r = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
-    });
-    hero.addEventListener('pointerleave', function () { pointer.x = pointer.y = -9999; });
-
-    var resizeTimer;
-    window.addEventListener('resize', function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { size(); if (reduceMotion) draw(false); }, 160);
-    });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) start(); else stop();
-      }).observe(canvas);
-    }
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
-  }
-
-  /* ── live check (home) ─────────────────────────────────
-     Plays the demo's paused payment as a sequence: read the
-     payment, light each signal while the reading climbs, then
-     settle on the verdict. Loops while on screen.           */
-
-  var check = document.querySelector('[data-check]');
-  if (check) {
-    var sigs = check.querySelectorAll('.check-sig');
-    var numEl = check.querySelector('[data-check-num]');
-    var verdictEl = check.querySelector('[data-check-verdict]');
-    var meter = check.querySelector('.check-meter span');
-    var stepsList = document.querySelector('[data-check-steps]');
-    var steps = stepsList ? stepsList.querySelectorAll('li') : [];
-    var replay = document.querySelector('[data-check-replay]');
-    var timers = [];
-    var frames = [];
-    var shown = 0;
-    var running = false;
-
-    var VERDICTS = ['Waiting', 'Clear', 'Flag it', 'Warn', 'Payment paused'];
-    var levelFor = function (s) { return s === 0 ? 0 : s < 25 ? 1 : s < 50 ? 2 : s < 75 ? 3 : 4; };
-
-    var setScore = function (target, ms) {
-      var from = shown;
-      var t0 = null;
-      var tick = function (now) {
-        /* time from the first frame, so k can never go negative */
-        if (t0 === null) t0 = now;
-        var k = Math.max(0, Math.min(1, (now - t0) / ms));
-        var eased = 1 - Math.pow(1 - k, 3);
-        shown = Math.round(from + (target - from) * eased);
-        numEl.textContent = shown;
-        if (k < 1) frames.push(requestAnimationFrame(tick));
-      };
-      frames.push(requestAnimationFrame(tick));
-      meter.style.setProperty('--score', target + '%');
-      var lvl = levelFor(target);
-      check.setAttribute('data-level', String(lvl));
-      verdictEl.textContent = VERDICTS[lvl];
+    var drawLayer = function (ripples) {
+      for (var r = 0; r < ROWS; r++) {
+        var s = rowScale(r), step = gap * s, half = Math.ceil(cx / step);
+        var alpha = 0.3 + 0.5 * s;
+        var fadeIn = clamp((r + 1) / 4);
+        for (var c = -half; c <= half; c++) {
+          var x = cx + c * step;
+          var wave = Math.sin(c * 0.26 + clock * 0.8) * Math.cos(r * 0.42 - clock * 0.55);
+          var y = place(x, r) - wave * 9 * s;
+          var a = alpha * (0.8 + 0.35 * wave) * fadeIn * (1 - 0.55 * Math.pow(Math.abs(x - cx) / cx, 2));
+          var dot = 0.8 + 1.35 * s, rgb = BLUE;
+          for (var n = 0; n < ripples.length; n++) {
+            var q = ripples[n];
+            var d = Math.hypot(c - q.c, (r - q.r) * 1.25);
+            var hit = Math.exp(-Math.pow((d - q.radius) / 1.1, 2)) * q.power;
+            if (q.core) hit = Math.max(hit, clamp(1 - d / 5) * q.core);
+            if (hit > 0.05) { y -= hit * 9 * s; a = Math.max(a, hit); dot += hit * 1.8 * s; if (hit > 0.14) rgb = q.rgb; }
+          }
+          ctx.beginPath(); ctx.arc(x, y, dot, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + rgb + ',' + Math.min(a, 1).toFixed(3) + ')';
+          ctx.fill();
+        }
+      }
     };
 
-    var activate = function (i, ms) {
-      each(steps, function (s, n) {
-        s.classList.toggle('is-active', n === i);
-        if (n === i) s.style.setProperty('--step-ms', ms + 'ms');
+    /* the path a payment has just fallen along */
+    var drawTrail = function (x, y, rgb, a) {
+      if (a <= 0) return;
+      var g = ctx.createLinearGradient(0, y - 120, 0, y);
+      g.addColorStop(0, 'rgba(' + rgb + ',0)');
+      g.addColorStop(1, 'rgba(' + rgb + ',' + (0.5 * a).toFixed(3) + ')');
+      ctx.fillStyle = g;
+      ctx.fillRect(x - 1, y - 120, 2, 120);
+    };
+
+    var drawCoin = function (x, y, radius, rgb, a) {
+      if (a <= 0) return;
+      ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.arc(x, y, radius + 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#F7F6F2'; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgb(' + rgb + ')'; ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = '600 ' + Math.round(radius * 1.15) + 'px Inter, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('₹', x, y + radius * 0.06);
+      ctx.globalAlpha = 1;
+    };
+
+    var draw = function (move) {
+      ctx.clearRect(0, 0, w, h);
+      var t = clock % LOOP, ripples = [], coins = [];
+      PAYMENTS.forEach(function (p) {
+        var age = t - p.at;
+        if (age < 0) return;
+        var s = rowScale(p.r), x = cx + p.u * Math.min(w / 2, 640), land = place(x, p.r);
+        var drop = Math.min(170, (land - top) + 60);
+        var radius = (10 + 12 * s) * (p.held ? 1.25 : 1), c = (x - cx) / (gap * s);
+        var after = age - FALL;
+        if (after < 0) {
+          var k = age / FALL; k = k * k;
+          coins.push([x, land - radius - drop * (1 - k), radius, BLUE, clamp(age / 0.5), false]);
+          return;
+        }
+        if (p.held) {
+          var out = clamp((after - p.held) / 0.6);
+          ripples.push({ c: c, r: p.r, radius: after * 5, power: clamp(1 - after / 2) * 0.9, core: 0.95 * clamp(after / 0.2) * (1 - out), rgb: RED });
+          coins.push([x, land - radius - 5, radius, RED, 1 - out, true]);
+        } else {
+          ripples.push({ c: c, r: p.r, radius: after * 5, power: clamp(1 - after / 1.5) * 0.75, core: 0, rgb: BLUE });
+          coins.push([x, land - radius + 70 * after, radius, BLUE, 1 - clamp(after / 0.6), false]);
+        }
+      });
+      drawNetwork(move);
+      drawLayer(ripples);
+      coins.forEach(function (c) {
+        if (!c[5]) drawTrail(c[0], c[1], c[3], c[4]);
+        drawCoin(c[0], c[1], c[2], c[3], c[4]);
+        if (!c[5]) return;
+        ctx.globalAlpha = c[4];
+        ctx.font = '600 15px Inter, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.strokeStyle = '#F7F6F2';
+        ctx.strokeText('Payment paused', c[0], c[1] - c[2] - 18);
+        ctx.fillStyle = 'rgb(' + RED + ')';
+        ctx.fillText('Payment paused', c[0], c[1] - c[2] - 18);
+        ctx.globalAlpha = 1;
       });
     };
 
-    var clear = function () {
-      timers.forEach(clearTimeout);
-      frames.forEach(cancelAnimationFrame);
-      timers = [];
-      frames = [];
+    var frame = function (now) {
+      clock += Math.min((now - last) / 1000, 0.05); last = now;
+      draw(true);
+      raf = requestAnimationFrame(frame);
     };
+    var start = function () { if (!reduceMotion && raf === null) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    var stop = function () { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } };
 
-    var reset = function () {
-      clear();
-      each(sigs, function (s) { s.classList.remove('is-on'); });
-      each(steps, function (s) { s.classList.remove('is-active'); });
-      shown = 0;
-      numEl.textContent = '0';
-      meter.style.setProperty('--score', '0%');
-      check.setAttribute('data-level', '0');
-      verdictEl.textContent = VERDICTS[0];
-    };
+    /* reduced motion: one still frame, with the payment held */
+    var still = function () { clock = 8; draw(false); };
+    size();
+    if (reduceMotion) still(); else start();
 
-    var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+    var heroBox = canvas.parentElement;
+    heroBox.addEventListener('pointermove', function (e) {
+      var r = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
+    });
+    heroBox.addEventListener('pointerleave', function () { pointer.x = pointer.y = -9999; });
 
-    var play = function () {
-      reset();
-      running = true;
-      var READ = 1400, PER = 1000, HOLD = 4200;
-      activate(0, READ);
-      later(function () {
-        activate(1, PER * sigs.length);
-        var total = 0;
-        each(sigs, function (s, i) {
-          later(function () {
-            s.classList.add('is-on');
-            total += parseInt(s.getAttribute('data-add'), 10) || 0;
-            setScore(Math.min(100, total), 650);
-          }, i * PER + 150);
-        });
-        later(function () {
-          activate(2, HOLD);
-          later(play, HOLD + 400);
-        }, PER * sigs.length);
-      }, READ);
-    };
+    /* the words change height when the web font arrives */
+    var refit = function () { size(); if (reduceMotion) still(); };
+    var refitTimer;
+    window.addEventListener('resize', function () { clearTimeout(refitTimer); refitTimer = setTimeout(refit, 160); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
-    var finalState = function () {
-      clear();
-      each(sigs, function (s) { s.classList.add('is-on'); });
-      shown = 100; numEl.textContent = '100';
-      meter.style.setProperty('--score', '100%');
-      check.setAttribute('data-level', '4');
-      verdictEl.textContent = VERDICTS[4];
-      if (stepsList) stepsList.classList.add('is-static');
-    };
-
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      finalState();
-      if (replay) replay.hidden = true;
-    } else {
-      new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { if (!running) play(); }
-        else { running = false; reset(); }
-      }, { threshold: 0.35 }).observe(check);
-      if (replay) replay.addEventListener('click', play);
+    var heroSeen = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { heroSeen = e[0].isIntersecting; if (heroSeen) start(); else stop(); }).observe(canvas);
     }
+    document.addEventListener('visibilitychange', function () { if (document.hidden || !heroSeen) stop(); else start(); });
+  }
+
+  /* ── page openings ─────────────────────────────────────
+     Each page starts with its own symbol, built from the same
+     dots as the home page. The dots gather, then breathe, and
+     move aside for the pointer.                              */
+
+  var art = document.querySelector('[data-art]');
+  if (art && art.getContext) {
+    /* drawn on a 24 x 24 box: b = blue strokes, r = red accents */
+    var SYMBOLS = {
+      pause:   { b: ['M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z'], r: ['M9.4 8.4v7.2', 'M14.6 8.4v7.2'] },
+      search:  { b: ['M10.5 2.5a8 8 0 1 0 0 16 8 8 0 0 0 0-16z', 'M16.4 16.4l5.1 5.1'], r: ['M10.5 6.4v4.6', 'M10.5 14.4v.2'] },
+      bank:    { b: ['M2.5 9L12 2.8 21.5 9z', 'M5.5 12v5.5', 'M18.5 12v5.5', 'M2.5 21h19'], r: ['M12 12v5.5'] },
+      lock:    { b: ['M4 10.5h16v11H4z', 'M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5'], r: ['M12 14.6v2.8'] },
+      shield:  { b: ['M12 2.2l8.6 3.4v6c0 5.2-3.6 8.6-8.6 10.3C7 20.2 3.4 16.8 3.4 11.600V5.600z'], r: ['M8 11.800l2.900 2.900L16.200 9.200'] },
+      ask:     { b: ['M3 3h18v14h-8.500l-5 4.500V17H3z'], r: ['M9.600 8.200a2.500 2.300 0 1 1 3.600 2.100c-.9.400-1.200.8-1.200 1.500', 'M12 14.200v.1'] },
+      team:    { b: ['M12 2.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', 'M4.800 15.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', 'M19.200 15.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', 'M10.200 9.800l-3.600 5', 'M13.800 9.800l3.600 5', 'M9 18.500h6'], r: [] },
+      install: { b: ['M12 2.500v12', 'M6.800 9.800L12 15l5.200-5.200', 'M3 16.500v5h18v-5'], r: [] }
+    };
+    var actx = art.getContext('2d');
+    var CELLS = 30, dots = [], field = [], aw = 0, ah = 0, ax = 0, ay = 0, cell = 7;
+    var began = 0, araf = null, aim = { x: -9999, y: -9999 };
+
+    /* read the symbol back as a grid of dots */
+    var sample = function (name) {
+      var k = 6, c = document.createElement('canvas');
+      c.width = c.height = CELLS * k;
+      var g = c.getContext('2d', { willReadFrequently: true }), sym = SYMBOLS[name], out = [];
+      g.scale(CELLS * k / 24, CELLS * k / 24);
+      g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 2;
+      g.strokeStyle = '#00f'; sym.b.forEach(function (d) { g.stroke(new Path2D(d)); });
+      g.strokeStyle = '#f00'; sym.r.forEach(function (d) { g.stroke(new Path2D(d)); });
+      var px = g.getImageData(0, 0, c.width, c.height).data;
+      for (var y = 0; y < CELLS; y++) {
+        for (var x = 0; x < CELLS; x++) {
+          var fill = 0, red = 0;
+          for (var i = 0; i < k * k; i++) {
+            var at = ((y * k + Math.floor(i / k)) * c.width + x * k + i % k) * 4;
+            fill += px[at + 3] / 255; red += px[at] / 255;
+          }
+          fill /= k * k;
+          if (fill > 0.22) out.push({ x: x - (CELLS - 1) / 2, y: y - (CELLS - 1) / 2, fill: fill, red: red / (k * k) > fill / 2 });
+        }
+      }
+      return out;
+    };
+
+    var fitArt = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), r = art.getBoundingClientRect();
+      aw = r.width; ah = r.height;
+      art.width = Math.round(aw * dpr); art.height = Math.round(ah * dpr);
+      actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var slot = document.querySelector('.page-art-slot').getBoundingClientRect();
+      ax = aw / 2; ay = slot.top - r.top + slot.height / 2;
+      cell = slot.height / CELLS;
+      field = [];
+      var step = cell * 3.4, reach = Math.max(aw * 0.52, 320);
+      for (var x = ax % step; x < aw; x += step) {
+        for (var y = ay % step; y < ah; y += step) {
+          var dx = x - ax, dy = y - ay, d = Math.sqrt(dx * dx + dy * dy * 1.8);
+          if (d < cell * CELLS * 0.72) continue;
+          /* quieter under the words, stronger at the sides */
+          var words = y > ay + slot.height * 0.5 ? Math.min(1, Math.max(0, (Math.abs(dx) - 260) / 260)) : 1;
+          var a = 0.42 * (1 - d / reach) * words * Math.min(1, (ah - y) / 90);
+          if (a > 0.02) field.push({ x: x, y: y, d: d, a: a });
+        }
+      }
+    };
+
+    var drawArt = function (t) {
+      actx.clearRect(0, 0, aw, ah);
+      var i, p;
+      for (i = 0; i < field.length; i++) {
+        p = field[i];
+        var ring = 0.5 + 0.5 * Math.sin(p.d * 0.022 - t * 1.3);
+        actx.beginPath(); actx.arc(p.x, p.y, 1 + ring * 0.9, 0, Math.PI * 2);
+        actx.fillStyle = 'rgba(42,77,176,' + (p.a * (0.45 + 0.75 * ring) * Math.min(1, t / 0.8)).toFixed(3) + ')';
+        actx.fill();
+      }
+      for (i = 0; i < dots.length; i++) {
+        p = dots[i];
+        var far = Math.hypot(p.x, p.y);
+        var k = Math.min(1, Math.max(0, (t - far * 0.018) / 0.8)); k = 1 - Math.pow(1 - k, 3);
+        var spread = 1 + (1 - k) * 1.6;
+        var x = ax + p.x * cell * spread, y = ay + p.y * cell * spread;
+        var dx = x - aim.x, dy = y - aim.y, d = Math.hypot(dx, dy) || 1;
+        if (d < 70) { var push = Math.pow(1 - d / 70, 2) * 26; x += dx / d * push; y += dy / d * push; }
+        var pulse = 0.5 + 0.5 * Math.sin((p.x + p.y) * 0.28 - t * 1.8);
+        actx.beginPath();
+        actx.arc(x, y, cell * (0.2 + 0.2 * p.fill + 0.09 * pulse), 0, Math.PI * 2);
+        actx.fillStyle = 'rgba(' + (p.red ? '180,35,24' : '42,77,176') + ',' + (k * (0.72 + 0.28 * pulse)).toFixed(3) + ')';
+        actx.fill();
+      }
+    };
+
+    var artFrame = function (now) { if (!began) began = now; drawArt((now - began) / 1000); araf = requestAnimationFrame(artFrame); };
+    var artStart = function () { if (!reduceMotion && araf === null) araf = requestAnimationFrame(artFrame); };
+    var artStop = function () { if (araf !== null) { cancelAnimationFrame(araf); araf = null; } };
+    var refitArt = function () { fitArt(); if (reduceMotion) drawArt(5); };
+
+    dots = sample(art.getAttribute('data-art'));
+    refitArt(); artStart();
+    art.parentElement.addEventListener('pointermove', function (e) {
+      var r = art.getBoundingClientRect(); aim.x = e.clientX - r.left; aim.y = e.clientY - r.top;
+    });
+    art.parentElement.addEventListener('pointerleave', function () { aim.x = aim.y = -9999; });
+    var artTimer;
+    window.addEventListener('resize', function () { clearTimeout(artTimer); artTimer = setTimeout(refitArt, 160); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refitArt);
+    var artSeen = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { artSeen = e[0].isIntersecting; if (artSeen) artStart(); else artStop(); }).observe(art);
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden || !artSeen) artStop(); else artStart(); });
+  }
+
+  /* ── interactive demo ──────────────────────────────────
+     Illustration only. Each combination of switches maps to a
+     made-up score and message. This is not how the product
+     scores a payment.                                        */
+
+  var sim = document.querySelector('[data-sim]');
+  if (sim) {
+    var q = function (n) { return sim.querySelector('[data-sim-' + n + ']'); };
+    var LOOK = [
+      { score: 8,  level: 1, verdict: 'Nothing to flag', text: 'The payment goes through. You would not see WallUPI at all.' },
+      { score: 31, level: 2, verdict: 'Worth a look', text: 'You are on a call while paying. If the caller asked for this payment, hang up first.' },
+      { score: 22, level: 1, verdict: 'Nothing to flag', text: 'A first payment is not suspicious on its own. It goes through.' },
+      { score: 58, level: 3, verdict: 'Read this first', text: 'You are on a call and have never paid this number. Is the caller telling you to pay?' },
+      { score: 42, level: 2, verdict: 'Worth a look', text: 'A scam message reached you recently. Check that this payment has nothing to do with it.' },
+      { score: 71, level: 3, verdict: 'Read this first', text: 'A scam message, and now a call while you pay. That is how account-blocked scams usually go.' },
+      { score: 67, level: 3, verdict: 'Read this first', text: 'This new number is linked to a message that looks like a scam: “Your account is BLOCKED. Pay ₹99 now.”' },
+      { score: 92, level: 4, verdict: 'Payment paused', text: 'A scam message, a stranger on the call, and a number you have never paid. Take ten seconds. Hang up, then decide.' }
+    ];
+    var BIT = { call: 1, payee: 2, sms: 4 };
+    var inputs = sim.querySelectorAll('[data-sim-key]');
+    var screen = q('screen'), num = q('num'), pay = q('pay'), cancel = q('cancel');
+    var ack = q('ack'), ackBox = q('ackbox'), live = q('live'), message = q('message');
+    var now = LOOK[0], at = 8, countRaf = null, wait = null, spoken = null, done = false;
+
+    var countTo = function (target) {
+      if (countRaf) cancelAnimationFrame(countRaf);
+      if (reduceMotion) { at = target; num.textContent = at; return; }
+      var from = at, t0 = null;
+      var tick = function (t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / 450);
+        at = Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3)));
+        num.textContent = at;
+        countRaf = k < 1 ? requestAnimationFrame(tick) : null;
+      };
+      countRaf = requestAnimationFrame(tick);
+    };
+    var say = function (text) {
+      clearTimeout(spoken);
+      spoken = setTimeout(function () { live.textContent = text; }, 350);
+    };
+    var update = function () {
+      var key = 0, isNew = false;
+      each(inputs, function (i) {
+        if (i.checked) key |= BIT[i.getAttribute('data-sim-key')];
+      });
+      isNew = !!(key & BIT.payee);
+      now = LOOK[key];
+      done = false;
+      clearInterval(wait);
+      q('to').textContent = isNew ? '+91 99XXXXXXXX' : 'Rahul';
+      screen.setAttribute('data-level', String(now.level));
+      q('verdict').textContent = now.verdict;
+      q('meter').style.transform = 'scaleX(' + now.score / 100 + ')';
+      message.textContent = now.text;
+      ack.hidden = now.level !== 3;
+      ackBox.checked = false;
+      cancel.hidden = false;
+      pay.textContent = 'Pay ₹2,200';
+      pay.disabled = now.level >= 3;
+      countTo(now.score);
+      if (now.level === 4) {
+        var left = 10;
+        pay.textContent = 'Wait ' + left + ' s';
+        wait = setInterval(function () {
+          left -= 1;
+          if (left > 0) { pay.textContent = 'Wait ' + left + ' s'; return; }
+          clearInterval(wait);
+          pay.textContent = 'Pay anyway';
+          pay.disabled = false;
+          say('The wait is over. You can cancel or pay.');
+        }, 1000);
+      }
+      say('Risk score ' + now.score + ' out of 100. ' + now.verdict + '. ' + now.text);
+    };
+    var finish = function (text) {
+      clearInterval(wait);
+      done = true;
+      message.textContent = text;
+      ack.hidden = true;
+      cancel.hidden = true;
+      pay.disabled = false;
+      pay.textContent = 'Start again';
+      pay.focus();
+      say(text);
+    };
+    each(inputs, function (i) { i.addEventListener('change', update); });
+    ackBox.addEventListener('change', function () { pay.disabled = !ackBox.checked; });
+    cancel.addEventListener('click', function () { finish('You cancelled. No money moved.'); });
+    pay.addEventListener('click', function () {
+      if (done) {
+        each(inputs, function (i) { i.checked = false; });
+        update();
+        return;
+      }
+      finish(now.level === 1 ? 'Paid. WallUPI stayed out of the way.' : 'Paid. The choice was yours, and you had seen the reasons.');
+    });
+    update();
+  }
+
+  /* ── message languages ─────────────────────────────── */
+
+  each(document.querySelectorAll('[data-langs]'), function (box) {
+    var picks = box.querySelectorAll('[data-lang]');
+    each(picks, function (b) {
+      b.addEventListener('click', function () {
+        each(picks, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        each(box.querySelectorAll('[data-lang-msg]'), function (m) {
+          m.hidden = m.getAttribute('data-lang-msg') !== b.getAttribute('data-lang');
+        });
+      });
+    });
+  });
+
+  /* ── pilot request ─────────────────────────────────────
+     There is no form server. This writes an email for the
+     visitor to check and send themselves.                    */
+
+  var pilot = document.querySelector('[data-pilot]');
+  if (pilot) {
+    pilot.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var get = function (n) { return pilot.elements[n].value.trim(); };
+      var body = 'Name: ' + get('name') + '\nOrganisation: ' + get('org') + '\nWork email: ' + get('email') +
+        '\nWe are: ' + get('kind') + '\n\n' + (get('note') || 'We would like to talk about a pilot.');
+      window.location.href = 'mailto:wallupi.wallcorps@gmail.com?subject=' +
+        encodeURIComponent('Pilot request: ' + get('org')) + '&body=' + encodeURIComponent(body);
+      pilot.querySelector('[data-pilot-done]').hidden = false;
+    });
+  }
+
+  /* ── page counts ───────────────────────────────────────
+     Vercel Web Analytics, no cookies. Live site only. Needs
+     Analytics switched on for the project in Vercel.         */
+
+  if (/(^|\.)wallupi\.dev$/.test(window.location.hostname)) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var stats = document.createElement('script');
+    stats.defer = true;
+    stats.src = '/_vercel/insights/script.js';
+    document.head.appendChild(stats);
   }
 
   /* ── use cases: tabs and genuine / scam toggle ─────── */

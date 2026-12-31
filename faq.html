@@ -14,6 +14,15 @@
   <meta property="og:title" content="FAQ · WallUPI questions answered" />
   <meta property="og:description" content="Straight answers about what WallUPI is, how its warnings decide, what happens to your messages, and how to install the demo." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://wallupi.dev/faq.html" />
+  <meta property="og:url" content="https://wallupi.dev/faq.html" />
+  <meta property="og:site_name" content="WallUPI" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:image" content="https://wallupi.dev/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WallUPI: a safety layer under every UPI payment. A red coin is held above a field of blue dots, labelled payment paused." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
@@ -36,17 +45,20 @@
       </a>
 
       <nav class="nav-drawer" id="navDrawer" aria-label="Main">
-        <a href="index.html"><span data-roll>Home</span></a>
         <a href="how-it-works.html"><span data-roll>How it works</span></a>
         <a href="features.html"><span data-roll>Features</span></a>
+        <a href="partners.html"><span data-roll>For banks and UPI apps</span></a>
         <a href="privacy.html"><span data-roll>Privacy</span></a>
         <a href="safety.html"><span data-roll>Safety</span></a>
         <a href="faq.html" aria-current="page"><span data-roll>FAQ</span></a>
-        <a href="download.html" class="nav-cta-mobile">Get the app</a>
+        <a href="about.html"><span data-roll>About</span></a>
+        <a href="download.html" class="nav-only-mobile">Get the app</a>
+        <a href="partners.html#pilot" class="nav-cta-mobile">Request a pilot</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="download.html" class="btn btn-primary btn-sm nav-cta-desktop">Get the app</a>
+        <a href="download.html" class="btn btn-ghost btn-sm nav-cta-desktop">Get the app</a>
+        <a href="partners.html#pilot" class="btn btn-primary btn-sm">Request a pilot</a>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
           <span></span><span></span><span></span>
         </button>
@@ -56,21 +68,18 @@
 
   <main id="main">
 
+    <section class="page-head">
+      <canvas class="page-art" data-art="ask" aria-hidden="true"></canvas>
+      <div class="shell">
+        <div class="page-art-slot" aria-hidden="true"></div>
+        <h1>Questions, answered plainly</h1>
+        <p class="lead">Straight answers about what WallUPI is, how it decides, and what happens to your data.</p>
+      </div>
+    </section>
+
     <section class="section">
-      <div class="shell faq-layout">
-
-        <aside class="faq-aside">
-          <span class="eyebrow">FAQ</span>
-          <h1>Questions, answered plainly</h1>
-          <p class="lead">Straight answers about what WallUPI is, how it decides, and what happens to your data.</p>
-          <a class="btn btn-dark btn-lg" href="mailto:wallupi.wallcorps@gmail.com?subject=Question%20about%20WallUPI">
-            Ask us anything else
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-          <p class="faq-mail">Or write to <a href="mailto:wallupi.wallcorps@gmail.com">wallupi.wallcorps@gmail.com</a>. If a question keeps coming up, it ends up on this page.</p>
-        </aside>
-
-        <div>
+      <div class="shell">
+        <div class="faq-layout">
           <div class="faq-filters" role="group" aria-label="Filter questions by topic">
             <button class="faq-filter is-active" type="button" data-faq-filter="all" aria-pressed="true">Everything</button>
             <button class="faq-filter" type="button" data-faq-filter="basics" aria-pressed="false">The basics</button>
@@ -113,6 +122,13 @@
             </details>
 
             <details class="faq-item">
+              <summary>Which languages can it read?<i aria-hidden="true"></i></summary>
+              <div class="faq-body">
+                <p>Messages in English, Hinglish, Hindi, Tamil, Telugu, Bengali and Marathi.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
               <summary>Does it cost anything?<i aria-hidden="true"></i></summary>
               <div class="faq-body">
                 <p>The demo is free. There is nothing to subscribe to, no advertising and no data being sold. We are not going to pretend a final commercial model exists when it does not.</p>
@@ -122,7 +138,7 @@
             <details class="faq-item">
               <summary>Does it need an internet connection?<i aria-hidden="true"></i></summary>
               <div class="faq-body">
-                <p>No. The checks that matter run on the phone, which is why they still work with the network switched off. A connection is only used when a message is genuinely ambiguous, and then only for a stripped, anonymous version of it.</p>
+                <p>No. The checks run on the phone, which is why they still work with the network switched off.</p>
               </div>
             </details>
           </div>
@@ -231,7 +247,7 @@
             <details class="faq-item">
               <summary>Which phones does it run on?<i aria-hidden="true"></i></summary>
               <div class="faq-body">
-                <p>Android 7.0 and above. There is no iPhone build, because the message-reading protection is not possible on iOS in the way it works here.</p>
+                <p>Android 7.0 and above, on 64-bit phones. There is no iPhone build, because the message-reading protection is not possible on iOS in the way it works here.</p>
               </div>
             </details>
 
@@ -249,8 +265,8 @@
               </div>
             </details>
           </div>
+          <p class="faq-mail">Still have a question? Write to <a href="mailto:wallupi.wallcorps@gmail.com?subject=Question%20about%20WallUPI">wallupi.wallcorps@gmail.com</a>.</p>
         </div>
-
       </div>
     </section>
 
@@ -258,7 +274,6 @@
     <section class="section band">
       <div class="shell cta reveal">
         <div>
-          <span class="eyebrow">Still deciding?</span>
           <h2>Try it rather than trust it</h2>
           <p class="lead">Everything on this page is easier to verify than to believe. The demo takes two minutes to install.</p>
         </div>
@@ -293,7 +308,7 @@
           <a href="how-it-works.html">How it works</a>
           <a href="features.html">What it catches</a>
           <a href="download.html">Get the app</a>
-          <a href="https://youtu.be/XqIfhyUklsU?si=y0i6dIOzww9sLoVN" target="_blank" rel="noopener">Watch the demo</a>
+          <a href="index.html#demo-video">Watch the demo</a>
         </div>
 
         <div class="fcol">
@@ -306,7 +321,8 @@
 
         <div class="fcol">
           <h4>Company</h4>
-          <a href="coming-soon.html">About</a>
+          <a href="about.html">About</a>
+          <a href="partners.html">For banks and UPI apps</a>
           <a href="mailto:wallupi.wallcorps@gmail.com">Contact</a>
           <a href="coming-soon.html">Terms and privacy policy</a>
         </div>

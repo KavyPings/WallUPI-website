@@ -14,6 +14,15 @@
   <meta property="og:title" content="Privacy · WallUPI" />
   <meta property="og:description" content="WallUPI reads messages on your phone, not on a server. What stays on the device, what never leaves, and why each permission is asked for." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://wallupi.dev/privacy.html" />
+  <meta property="og:url" content="https://wallupi.dev/privacy.html" />
+  <meta property="og:site_name" content="WallUPI" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:image" content="https://wallupi.dev/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WallUPI: a safety layer under every UPI payment. A red coin is held above a field of blue dots, labelled payment paused." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
@@ -36,17 +45,20 @@
       </a>
 
       <nav class="nav-drawer" id="navDrawer" aria-label="Main">
-        <a href="index.html"><span data-roll>Home</span></a>
         <a href="how-it-works.html"><span data-roll>How it works</span></a>
         <a href="features.html"><span data-roll>Features</span></a>
+        <a href="partners.html"><span data-roll>For banks and UPI apps</span></a>
         <a href="privacy.html" aria-current="page"><span data-roll>Privacy</span></a>
         <a href="safety.html"><span data-roll>Safety</span></a>
         <a href="faq.html"><span data-roll>FAQ</span></a>
-        <a href="download.html" class="nav-cta-mobile">Get the app</a>
+        <a href="about.html"><span data-roll>About</span></a>
+        <a href="download.html" class="nav-only-mobile">Get the app</a>
+        <a href="partners.html#pilot" class="nav-cta-mobile">Request a pilot</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="download.html" class="btn btn-primary btn-sm nav-cta-desktop">Get the app</a>
+        <a href="download.html" class="btn btn-ghost btn-sm nav-cta-desktop">Get the app</a>
+        <a href="partners.html#pilot" class="btn btn-primary btn-sm">Request a pilot</a>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
           <span></span><span></span><span></span>
         </button>
@@ -57,16 +69,17 @@
   <main id="main">
 
     <section class="page-head">
+      <canvas class="page-art" data-art="lock" aria-hidden="true"></canvas>
       <div class="shell">
+        <div class="page-art-slot" aria-hidden="true"></div>
         <div>
-          <span class="eyebrow">Privacy</span>
           <h1>Your messages never leave your phone</h1>
         </div>
         <p class="lead">To spot a scam, WallUPI has to look at genuinely private things: who you pay, what you were sent, whether you are on a call. So the looking happens on your device. That is an arrangement, not a promise.</p>
         <ul class="page-index">
-          <li><a href="#path"><span>01</span>Where a message goes</a></li>
-          <li><a href="#ledger"><span>02</span>What stays</a></li>
-          <li><a href="#permissions"><span>03</span>Permissions</a></li>
+          <li><a href="#path">Where a message goes</a></li>
+          <li><a href="#ledger">What stays</a></li>
+          <li><a href="#permissions">Permissions</a></li>
         </ul>
       </div>
     </section>
@@ -104,51 +117,25 @@
                   </div>
                 </div>
               </div>
-              <div class="flow-branch">
-                <em>rare, unclear cases</em>
-                <strong>A further check, anonymised</strong>
-                <span>Names, numbers, amounts, account details and links removed before anything leaves.</span>
-              </div>
             </div>
 
             <div class="legend">
               <span><i class="z"></i>Stays on the device</span>
               <span><i class="k"></i>WallUPI model runtime</span>
-              <span><i class="d"></i>Rare, stripped path</span>
             </div>
           </div>
 
           <div class="showcase-copy">
-            <span class="eyebrow">On-device</span>
             <h2>Checked where you read it</h2>
             <p class="lead">A compact detector runs on the phone itself. It reads each message where it already sits and produces the reading there, with no server involved.</p>
             <dl class="spec">
               <div><dt>Messages read in</dt><dd>Your phone</dd></div>
               <div><dt>Copy of your inbox</dt><dd>None, anywhere</dd></div>
-              <div><dt>Works offline</dt><dd>Yes, the checks that matter run locally</dd></div>
-              <div><dt>Ever leaves</dt><dd>Only the stripped wording of a genuinely unclear message</dd></div>
+              <div><dt>Works offline</dt><dd>Yes, the checks run on the phone</dd></div>
             </dl>
           </div>
         </div>
 
-        <div class="split" style="margin-top: clamp(3rem, 6vw, 5rem); align-items: start;">
-          <div class="note reveal">
-            <h3>The one exception, stated exactly</h3>
-            <p>When a message is genuinely ambiguous, a cleaned copy of its wording can be checked more carefully. Before it goes anywhere, the identifying parts come out. What is left is the shape of the sentence, not a record of you, and it is not stored against your identity because your identity was never attached.</p>
-          </div>
-          <figure class="figure reveal" style="margin: 0; justify-items: start;">
-            <div class="redact" aria-label="Example: the same message before and after identifying details are removed">
-              <div class="redact-row">
-                <span class="fig-label">On your phone</span>
-                <p>Dear <mark>Kavy</mark>, your account <mark>XX1234</mark> is BLOCKED. Call <mark>+91 99XXXXXXXX</mark> and pay <mark>Rs.99</mark> at <mark>fake-bank.xyz</mark></p>
-              </div>
-              <div class="redact-row">
-                <span class="fig-label">What can leave</span>
-                <p>Dear <s>name</s>, your account <s>number</s> is BLOCKED. Call <s>phone</s> and pay <s>amount</s> at <s>link</s></p>
-              </div>
-            </div>
-          </figure>
-        </div>
       </div>
     </section>
 
@@ -223,11 +210,14 @@
       </div>
     </section>
 
+    <section class="section section--line" style="padding-block: 2.5rem;">
+      <div class="shell"><p><strong>About this website.</strong> The site counts page visits with Vercel Web Analytics, which does not use cookies. That is separate from the app.</p></div>
+    </section>
+
     <!-- ░░░ CTA ░░░ -->
     <section class="section band">
       <div class="shell cta reveal">
         <div>
-          <span class="eyebrow">Proof, not promises</span>
           <h2>Check it yourself</h2>
           <p class="lead">Install the demo, then switch the network off entirely. The message checking keeps working, which is the clearest proof of where it happens.</p>
         </div>
@@ -262,7 +252,7 @@
           <a href="how-it-works.html">How it works</a>
           <a href="features.html">What it catches</a>
           <a href="download.html">Get the app</a>
-          <a href="https://youtu.be/XqIfhyUklsU?si=y0i6dIOzww9sLoVN" target="_blank" rel="noopener">Watch the demo</a>
+          <a href="index.html#demo-video">Watch the demo</a>
         </div>
 
         <div class="fcol">
@@ -275,7 +265,8 @@
 
         <div class="fcol">
           <h4>Company</h4>
-          <a href="coming-soon.html">About</a>
+          <a href="about.html">About</a>
+          <a href="partners.html">For banks and UPI apps</a>
           <a href="mailto:wallupi.wallcorps@gmail.com">Contact</a>
           <a href="coming-soon.html">Terms and privacy policy</a>
         </div>

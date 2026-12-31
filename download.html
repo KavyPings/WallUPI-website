@@ -14,6 +14,15 @@
   <meta property="og:title" content="Get the app · WallUPI" />
   <meta property="og:description" content="Download the WallUPI Android demo and watch a scam payment get paused, without a rupee at stake." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://wallupi.dev/download.html" />
+  <meta property="og:url" content="https://wallupi.dev/download.html" />
+  <meta property="og:site_name" content="WallUPI" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:image" content="https://wallupi.dev/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WallUPI: a safety layer under every UPI payment. A red coin is held above a field of blue dots, labelled payment paused." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
@@ -36,17 +45,20 @@
       </a>
 
       <nav class="nav-drawer" id="navDrawer" aria-label="Main">
-        <a href="index.html"><span data-roll>Home</span></a>
         <a href="how-it-works.html"><span data-roll>How it works</span></a>
         <a href="features.html"><span data-roll>Features</span></a>
+        <a href="partners.html"><span data-roll>For banks and UPI apps</span></a>
         <a href="privacy.html"><span data-roll>Privacy</span></a>
         <a href="safety.html"><span data-roll>Safety</span></a>
         <a href="faq.html"><span data-roll>FAQ</span></a>
-        <a href="download.html" class="nav-cta-mobile">Get the app</a>
+        <a href="about.html"><span data-roll>About</span></a>
+        <a href="download.html" class="nav-only-mobile">Get the app</a>
+        <a href="partners.html#pilot" class="nav-cta-mobile">Request a pilot</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="download.html" class="btn btn-primary btn-sm nav-cta-desktop">Get the app</a>
+        <a href="download.html" class="btn btn-ghost btn-sm nav-cta-desktop">Get the app</a>
+        <a href="partners.html#pilot" class="btn btn-primary btn-sm">Request a pilot</a>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
           <span></span><span></span><span></span>
         </button>
@@ -56,10 +68,10 @@
 
   <main id="main">
 
-    <section class="section">
-      <div class="shell dl">
-        <div>
-          <span class="eyebrow">Android demo</span>
+    <section class="page-head">
+      <canvas class="page-art" data-art="install" aria-hidden="true"></canvas>
+      <div class="shell">
+        <div class="page-art-slot" aria-hidden="true"></div>
           <h1>Get WallUPI</h1>
           <p class="lead">Install it, trigger a scam scenario, and watch a payment get paused with the reasons laid out. Nothing here touches a real bank account.</p>
           <div class="btn-row">
@@ -67,17 +79,15 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
               Download for Android
             </a>
-            <a href="https://youtu.be/XqIfhyUklsU?si=y0i6dIOzww9sLoVN" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">Watch the demo</a>
+            <a href="index.html#demo-video" class="btn btn-ghost btn-lg">Watch the demo</a>
           </div>
-          <p class="dl-meta">Android 7.0 and above · Free · No sign-up</p>
+          <p class="dl-meta">Android 7.0 and above, 64-bit phones · 135 MB · Free</p>
+      </div>
+    </section>
 
-          <div class="note" style="margin-top: 3rem; --tone: var(--caution);">
-            <h3>Two honest notes</h3>
-            <p>The WallUPI app is a demonstration UPI app: it does not move real money, it is not a bank, and it is not a licensed financial service. The safety layer inside it is the real product, built for other UPI apps to use. And the advice we give everywhere else applies to us too: only install files from a source you trust, and check where a download link points before you tap it.</p>
-          </div>
-        </div>
-
-        <div>
+    <section class="section">
+      <div class="shell">
+        <div class="dl">
           <div class="dl-block">
             <div class="fig-label">Installing it</div>
             <ol class="num-list" style="margin-top: 1rem;">
@@ -97,6 +107,10 @@
             </ol>
           </div>
         </div>
+          <div class="note dl-note" style="--tone: var(--caution);">
+            <h3>Two honest notes</h3>
+            <p>The WallUPI app is a demonstration UPI app: it does not move real money, it is not a bank, and it is not a licensed financial service. The safety layer inside it is the real product, built for other UPI apps to use. And the advice we give everywhere else applies to us too: only install files from a source you trust, and check where a download link points before you tap it.</p>
+          </div>
       </div>
     </section>
 
@@ -124,7 +138,7 @@
           <a href="how-it-works.html">How it works</a>
           <a href="features.html">What it catches</a>
           <a href="download.html">Get the app</a>
-          <a href="https://youtu.be/XqIfhyUklsU?si=y0i6dIOzww9sLoVN" target="_blank" rel="noopener">Watch the demo</a>
+          <a href="index.html#demo-video">Watch the demo</a>
         </div>
 
         <div class="fcol">
@@ -137,7 +151,8 @@
 
         <div class="fcol">
           <h4>Company</h4>
-          <a href="coming-soon.html">About</a>
+          <a href="about.html">About</a>
+          <a href="partners.html">For banks and UPI apps</a>
           <a href="mailto:wallupi.wallcorps@gmail.com">Contact</a>
           <a href="coming-soon.html">Terms and privacy policy</a>
         </div>
