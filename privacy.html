@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy · WallUPI</title>
-  <meta name="description" content="WallUPI reads messages on your phone, not on a server. What stays on the device, what never leaves, and why each permission is asked for." />
+  <meta name="description" content="WallUPI checks messages on your phone first. What stays on the device, what is sent to our server and when, and why each permission is asked for." />
   <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
   <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png" />
   <link rel="shortcut icon" href="favicon/favicon.ico" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="favicon/site.webmanifest" />
   <meta name="theme-color" content="#F7F6F2" />
   <meta property="og:title" content="Privacy · WallUPI" />
-  <meta property="og:description" content="WallUPI reads messages on your phone, not on a server. What stays on the device, what never leaves, and why each permission is asked for." />
+  <meta property="og:description" content="WallUPI checks messages on your phone first. What stays on the device, what is sent to our server and when, and why each permission is asked for." />
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://wallupi.dev/privacy.html" />
   <meta property="og:url" content="https://wallupi.dev/privacy.html" />
@@ -73,12 +73,12 @@
       <div class="shell">
         <div class="page-art-slot" aria-hidden="true"></div>
         <div>
-          <h1>Your messages never leave your phone</h1>
+          <h1>Your messages are checked on your phone first</h1>
         </div>
-        <p class="lead">To spot a scam, WallUPI has to look at genuinely private things: who you pay, what you were sent, whether you are on a call. So the looking happens on your device. That is an arrangement, not a promise.</p>
+        <p class="lead">To spot a scam, WallUPI has to look at genuinely private things: who you pay, what you were sent, whether you are on a call. Every message is read on your device. Some things do go to our server, and this page lists them.</p>
         <ul class="page-index">
           <li><a href="#path">Where a message goes</a></li>
-          <li><a href="#ledger">What stays</a></li>
+          <li><a href="#ledger">What stays, what is sent</a></li>
           <li><a href="#permissions">Permissions</a></li>
         </ul>
       </div>
@@ -91,7 +91,7 @@
           <div class="showcase-fig">
             <div>
               <div class="fig-label">Where the message goes</div>
-              <p class="fig-sub">It stays on the device</p>
+              <p class="fig-sub">Every message is read on the device first</p>
             </div>
 
             <div>
@@ -120,17 +120,18 @@
             </div>
 
             <div class="legend">
-              <span><i class="z"></i>Stays on the device</span>
+              <span><i class="z"></i>Happens on the device</span>
               <span><i class="k"></i>WallUPI model runtime</span>
             </div>
           </div>
 
           <div class="showcase-copy">
             <h2>Checked where you read it</h2>
-            <p class="lead">A compact detector runs on the phone itself. It reads each message where it already sits and produces the reading there, with no server involved.</p>
+            <p class="lead">A compact detector runs on the phone itself and reads every message there. If it is unsure about one, or sees a strong sign of a scam, it also sends a copy to our server to be checked.</p>
             <dl class="spec">
               <div><dt>Messages read in</dt><dd>Your phone</dd></div>
-              <div><dt>Copy of your inbox</dt><dd>None, anywhere</dd></div>
+              <div><dt>Copy of your inbox</dt><dd>None on our server</dd></div>
+              <div><dt>Also sent to our server</dt><dd>Only messages it is unsure about or strongly suspects</dd></div>
               <div><dt>Works offline</dt><dd>Yes, the checks run on the phone</dd></div>
             </dl>
           </div>
@@ -144,31 +145,31 @@
       <div class="shell">
         <div class="head head--split">
           <h2>Plainly: what stays and what does not</h2>
-          <p class="lead">No fine print. Anything not listed here is simply never collected.</p>
+          <p class="lead">This is how the demo app works today. We do not sell any of this data or give it to advertisers.</p>
         </div>
 
         <div class="ledger">
           <div class="tone-safe reveal">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Stays on your phone</h3>
             <ul>
-              <li>The text of every message you receive</li>
-              <li>Your contacts, and who you have paid before</li>
-              <li>Your payment history and the amounts in it</li>
-              <li>The fact that a call was in progress</li>
-              <li>Every risk reading it has ever produced for you</li>
+              <li>Messages it is not worried about, unless you choose to send one for review</li>
+              <li>Your contact list</li>
+              <li>The number of anyone who calls you</li>
+              <li>Your balance in the app</li>
             </ul>
           </div>
-          <div class="tone-danger reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>Never sent, in any form</h3>
+          <div class="tone-caution reveal">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Sent to our server</h3>
             <ul>
-              <li>Your name, your number or your UPI ID</li>
-              <li>Your contact list</li>
-              <li>Your balance, your bank or your account number</li>
-              <li>Who you pay, how often, or how much</li>
-              <li>Anything at all, sold or handed to an advertiser</li>
+              <li><span><strong>When you sign in:</strong> your phone number</span></li>
+              <li><span><strong>When you pay:</strong> both UPI IDs, the payee’s name, the amount, your past payments to them, and whether you are on a call</span></li>
+              <li><span><strong>When you pay after a flagged message:</strong> that message’s full text and sender</span></li>
+              <li><span><strong>When it is unsure about a message, or strongly suspects it:</strong> the message and its sender. Phone numbers, codes and account numbers it recognises in the text are blanked out first</span></li>
+              <li><span><strong>When you report a scam:</strong> the ID or number you report, your reason and note, and your UPI ID in the app</span></li>
             </ul>
           </div>
         </div>
+        <p class="spec-note">Our server keeps a record of payments and reports, including the UPI IDs and payment amounts. Those records do not include message text. The demo moves no real money, and makes your UPI ID from the name you enter.</p>
       </div>
     </section>
 
@@ -187,22 +188,22 @@
           <tbody>
             <tr>
               <td><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>Messages</strong></td>
-              <td data-label="Why it is needed">To spot the scam text before it turns into a payment. Read on the phone, never uploaded.</td>
+              <td data-label="Why it is needed">To spot the scam text before it turns into a payment. Every message is read on the phone first. <a class="text-link" href="#ledger">Some are also sent to our server</a>.</td>
               <td data-label="If you refuse it">The earliest warnings stop. Payment checks carry on.</td>
             </tr>
             <tr>
               <td><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.5 1.5V18a2 2 0 0 1-2.2 2A15 15 0 0 1 4 6.2 2 2 0 0 1 5 4z"/></svg>Call state</strong></td>
-              <td data-label="Why it is needed">Only to know whether a call is happening while you pay. It does not record, listen to or transcribe anything, and does not care who is calling.</td>
+              <td data-label="Why it is needed">Only to know whether a call is happening while you pay. It does not record, listen to or transcribe anything.</td>
               <td data-label="If you refuse it">The strongest scam signal is lost. Everything else still runs.</td>
             </tr>
             <tr>
-              <td><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Contacts</strong></td>
-              <td data-label="Why it is needed">To tell a stranger from someone you know, which is most of the difference between a normal payment and a dangerous one.</td>
-              <td data-label="If you refuse it">Telling strangers from people you know gets harder. Everything else still runs.</td>
+              <td><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Contacts and call log</strong></td>
+              <td data-label="Why it is needed">To see whether the person calling is someone you have saved. Android asks for the call log before it shows an app the caller’s number. We do not read your call history.</td>
+              <td data-label="If you refuse it">It cannot tell a saved caller from a stranger. Everything else still runs.</td>
             </tr>
             <tr class="perm-none">
               <td><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg>Nothing else</strong></td>
-              <td data-label="Not requested">No location, no microphone, no camera beyond scanning a code, no photo library, no browsing history.</td>
+              <td data-label="Not requested">No location, no microphone, no photo library, no browsing history. The camera is only for scanning a code, and notifications are only for scam alerts.</td>
               <td data-label="If you refuse it">Nothing to refuse.</td>
             </tr>
           </tbody>
@@ -219,7 +220,7 @@
       <div class="shell cta reveal">
         <div>
           <h2>Check it yourself</h2>
-          <p class="lead">Install the demo, then switch the network off entirely. The message checking keeps working, which is the clearest proof of where it happens.</p>
+          <p class="lead">Install the demo, then switch the network off entirely. The message checking keeps working, because the main check runs on your phone.</p>
         </div>
         <div class="btn-row">
           <a href="download.html" class="btn btn-primary btn-lg">Get the app</a>
